@@ -7,17 +7,7 @@
   const COMMISSION = 0.15;
   const STORE_KEY = "keptok_v4";
 
-  // Fictional demo shops. `icon` is a Lucide icon name.
-  const SEED = [
-    { id: "s1", shop: "บ้านอบอุ่น เบเกอรี่", area: "อารีย์", cat: "bakery", icon: "croissant", img: "croissant", bg: "#fde6cf", title: "ถุงเซอร์ไพรส์ขนมปัง", desc: "ครัวซองต์ โฮลวีต เดนิช 3-5 ชิ้น อบเช้านี้", orig: 300, price: 99, qty: 4, from: "19:30", to: "20:30", rating: 4.8 },
-    { id: "s2", shop: "Slow Morning Café", area: "สามย่าน", cat: "cafe", icon: "cake-slice", img: "pastries", bg: "#f6dde4", title: "เค้ก 2 ชิ้น", desc: "ชีสเค้กหน้าไหม้และบราวนี่ หรือเมนูที่เหลือของวัน", orig: 260, price: 109, qty: 3, from: "18:00", to: "19:00", rating: 4.7 },
-    { id: "s3", shop: "แป้งนุ่ม", area: "รังสิต", cat: "bakery", icon: "wheat", img: "cakes", bg: "#f3e7c9", title: "ขนมปังปอนด์และปังไส้", desc: "ขนมปังปอนด์ 1 แถว ปังไส้สังขยาหรือหมูหยอง 3 ชิ้น", orig: 180, price: 69, qty: 6, from: "20:00", to: "21:00", rating: 4.6 },
-    { id: "s4", shop: "ขนมบ้านยาย", area: "บางรัก", cat: "dessert", icon: "candy", img: "thai-sweets-vendor", bg: "#e2efd9", title: "ขนมไทยรวม 1 กล่อง", desc: "ขนมชั้น ตะโก้ ขนมถ้วย 8-10 ชิ้น", orig: 150, price: 59, qty: 5, from: "17:30", to: "18:30", rating: 4.9 },
-    { id: "s5", shop: "Dough & Co.", area: "อารีย์", cat: "bakery", icon: "croissant", img: "sourdough", bg: "#efe1d1", title: "ซาวร์โดว์และเบเกิล", desc: "ซาวร์โดว์ครึ่งก้อนกับเบเกิล 2 ชิ้น", orig: 320, price: 129, qty: 2, from: "19:00", to: "20:00", rating: 4.8 },
-    { id: "s6", shop: "Corner Brew", area: "สามย่าน", cat: "cafe", icon: "sandwich", img: "croissant-sandwich", bg: "#e4eaf6", title: "แซนด์วิชและครัวซองต์", desc: "แซนด์วิช 1 ชิ้น ครัวซองต์เนยสด 1 ชิ้น", orig: 190, price: 79, qty: 7, from: "16:30", to: "17:30", rating: 4.5 },
-    { id: "s7", shop: "หวานละมุน", area: "บางรัก", cat: "dessert", icon: "cake", img: "thai-sweets", bg: "#f8e3ef", title: "ทองหยอดและฝอยทอง", desc: "ทองหยอด ฝอยทอง และขนมหวานรวม 1 กล่อง", orig: 220, price: 89, qty: 1, from: "19:00", to: "20:00", rating: 4.7 },
-    { id: "s8", shop: "Kanom Pang House", area: "รังสิต", cat: "bakery", icon: "donut", img: "donuts", bg: "#fbe7d4", title: "โดนัท 6 ชิ้น", desc: "เคลือบน้ำตาล ช็อกโกแลต และสตรอว์เบอร์รี", orig: 210, price: 75, qty: 8, from: "20:30", to: "21:30", rating: 4.4 },
-  ];
+  const SEED = window.KEPTOK_SEED;
   const CAT_ICON = { bakery: "croissant", cafe: "coffee", dessert: "cake" };
 
   // ---------- state ----------
@@ -68,7 +58,7 @@
     refreshAreas();
     const q = $("#q").value.trim().toLowerCase();
     const area = areaSel.value, cat = $("#cat").value, sort = $("#sort").value;
-    const list = state.listings.filter(l =>
+    const list = state.listings.filter(l => !l.paused &&
       (!q || (l.shop + l.title + l.desc).toLowerCase().includes(q)) &&
       (!area || l.area === area) && (!cat || l.cat === cat));
     const sorters = {
@@ -79,16 +69,18 @@
     list.sort((a, b) => (b.qty > 0) - (a.qty > 0) || sorters[sort](a, b));
 
     $("#listings").innerHTML = list.map(l => `
-      <article class="tag ${l.qty ? "" : "soldout"}">
-        <span class="hole"></span>
-        ${l.isNew ? '<span class="t-new">ใหม่</span>' : ""}
-        <span class="sticker">ลด<br><b>${pct(l)}%</b></span>
-        ${l.img ? `<img class="t-photo" src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.title)}" loading="lazy">` : `<span class="t-icon">${ic(l.icon)}</span>`}
-        <p class="tag-shop">${esc(l.shop)}, ${esc(l.area)}</p>
-        <p class="tag-title">${esc(l.title)}</p>
-        <p class="t-desc">${esc(l.desc)}</p>
-        <p class="t-meta"><span>มารับ ${esc(l.from)}-${esc(l.to)}</span><span class="t-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty : "หมดแล้ว"}</span></p>
-        <div class="t-foot">
+      <article class="card ${l.qty ? "" : "soldout"}">
+        <div class="c-media">
+          ${l.img ? `<img src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.title)}" loading="lazy">` : `<span class="c-icon">${ic(l.icon)}</span>`}
+          <span class="sticker">ลด<br><b>${pct(l)}%</b></span>
+          ${l.isNew ? '<span class="c-new">ใหม่</span>' : ""}
+          <span class="c-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty : "หมดแล้ว"}</span>
+        </div>
+        <p class="c-shop">${esc(l.shop)} <span>${esc(l.area)}</span></p>
+        <h3 class="c-title">${esc(l.title)}</h3>
+        <p class="c-desc">${esc(l.desc)}</p>
+        <p class="c-time">${ic("clock")} รับวันนี้ ${esc(l.from)}-${esc(l.to)}</p>
+        <div class="c-foot">
           <span class="price">${baht(l.price)}<s>${baht(l.orig)}</s></span>
           <button class="btn btn-ink btn-sm" data-reserve="${esc(l.id)}" ${l.qty ? "" : "disabled"} aria-label="จอง ${esc(l.title)}">จอง</button>
         </div>
@@ -267,24 +259,15 @@
   $("#wasteBars").innerHTML = waste.map(([d, v]) =>
     `<div class="bar ${v === max ? "max" : ""}"><span>${v}</span><i style="height:${(v / max) * 100}%"></i><span>${d}</span></div>`).join("");
 
-  // ---------- business calculator ----------
-  const sl = { shops: "#sShops", bags: "#sBags", price: "#sPrice", comm: "#sComm", plus: "#sPlus" };
-  const fmtM = (n) => n >= 1e6 ? "฿" + (n / 1e6).toFixed(2) + "M" : baht(n);
-  function calc() {
-    const v = Object.fromEntries(Object.entries(sl).map(([k, s]) => [k, Number($(s).value)]));
-    $("#vShops").textContent = v.shops.toLocaleString(); $("#vBags").textContent = v.bags;
-    $("#vPrice").textContent = v.price; $("#vComm").textContent = v.comm; $("#vPlus").textContent = v.plus;
-    const bagsMonth = v.shops * v.bags * 30;
-    const gmv = bagsMonth * v.price;
-    const commission = gmv * v.comm / 100;
-    const plus = v.shops * v.plus / 100 * 299;
-    $("#oGmv").textContent = fmtM(gmv);
-    $("#oRev").textContent = fmtM(commission + plus);
-    $("#oShop").textContent = fmtM(gmv - commission);
-    $("#oCo2").textContent = Math.round(bagsMonth * 12 * CO2_PER_BAG / 1000).toLocaleString() + " ตัน";
-  }
-  Object.values(sl).forEach(s => $(s).addEventListener("input", calc));
+  // ---------- sync with admin.html in another tab ----------
+  window.addEventListener("storage", (e) => {
+    if (e.key !== STORE_KEY) return;
+    state = load() || state;
+    renderListings(); updateBadge();
+    if ($("#panel-orders").classList.contains("active")) renderOrders();
+    if ($("#panel-shop").classList.contains("active")) renderShop();
+  });
 
   // ---------- init ----------
-  renderListings(); updateBadge(); calc(); shopCalc(); icons();
+  renderListings(); updateBadge(); shopCalc(); icons();
 })();
