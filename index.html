@@ -3,135 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เก็บตก KepTok — ขนมดีๆ ไม่ควรจบที่ถังขยะ</title>
-  <meta name="description" content="แพลตฟอร์มให้ร้านเบเกอรี่และคาเฟ่ขายของเหลือท้ายวันในราคาลด จองและจ่ายออนไลน์ มารับที่ร้าน" />
+  <title>เก็บตก KepTok | ขนมเหลือท้ายวัน ราคาลด</title>
+  <meta name="description" content="ร้านเบเกอรี่และคาเฟ่ลงขายของเหลือท้ายวันในราคาลด จองและจ่ายออนไลน์ แล้วมารับที่ร้าน" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mitr:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="logo"><span class="logo-mark">🥐</span> เก็บตก <small>KepTok</small></a>
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">เก็บตก</a>
       <nav class="nav-links" id="navLinks">
         <a href="#problem">ปัญหา</a>
         <a href="#how">วิธีใช้งาน</a>
         <a href="#demo">ทดลองใช้</a>
         <a href="#model">โมเดลธุรกิจ</a>
-        <a href="#market">ตลาด &amp; คู่แข่ง</a>
+        <a href="#market">คู่แข่ง</a>
         <a href="#sdgs">SDGs</a>
-        <a href="#sources">แหล่งอ้างอิง</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="เมนู">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="เมนู"><i data-lucide="menu"></i></button>
     </div>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="pill">Case SDGs · SDG 12.3 Food Waste</span>
-          <h1>ขนมดีๆ<br />ไม่ควรจบที่<span class="hl">ถังขยะ</span></h1>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1><span>ขนมดีๆ</span> <span>ไม่ควรจบ</span> <span>ที่ถังขยะ</span></h1>
           <p class="lead">
-            เก็บตก คือแพลตฟอร์มที่ให้ร้านเบเกอรี่และคาเฟ่รายย่อย ลงขายของสดที่เหลือท้ายวันในราคาลด 50–70%
-            ผู้ซื้อจองและจ่ายเงินออนไลน์ แล้วมารับที่ร้านตามเวลาที่ร้านกำหนด
+            ร้านเบเกอรี่และคาเฟ่ลงขายของที่เหลือท้ายวันในราคาลด 50-70%
+            ลูกค้าจองและจ่ายเงินในเว็บ แล้วมารับที่ร้านก่อนร้านปิด
           </p>
           <div class="hero-cta">
-            <a href="#demo" class="btn btn-primary">ลองจองขนม →</a>
-            <a href="#demo" class="btn btn-ghost" data-open-tab="shop">ฉันเป็นเจ้าของร้าน</a>
+            <a href="#demo" class="btn btn-ink">ลองจองขนม</a>
+            <a href="#demo" class="btn btn-line" data-open-tab="shop">สำหรับร้านค้า</a>
           </div>
-          <ul class="win3">
-            <li><b>ร้านค้า</b> ได้เงินคืนจากของที่ต้องทิ้ง</li>
-            <li><b>ผู้ซื้อ</b> ได้ขนมคุณภาพในราคาถูก</li>
-            <li><b>โลก</b> ลดขยะอาหารและก๊าซเรือนกระจก</li>
-          </ul>
         </div>
-        <div class="hero-card">
-          <div class="bag-visual">
-            <div class="bag">🛍️</div>
-            <div class="float f1">🥐</div>
-            <div class="float f2">🍩</div>
-            <div class="float f3">🥖</div>
-            <div class="float f4">🧁</div>
+
+        <figure class="hero-tag" aria-label="ตัวอย่างป้ายราคา">
+          <div class="tag tag-hero">
+            <span class="hole"></span>
+            <p class="tag-shop">บ้านอบอุ่น เบเกอรี่, อารีย์</p>
+            <p class="tag-title">ถุงเซอร์ไพรส์ขนมปัง</p>
+            <p class="tag-old">฿300</p>
+            <p class="tag-new">฿99</p>
+            <p class="tag-time">มารับ 19:30-20:30</p>
+            <span class="sticker sticker-slap">ลด<br /><b>67%</b></span>
           </div>
-          <div class="hero-ticket">
-            <div><small>ถุงเซอร์ไพรส์ · ร้านขนมปังบ้านอบอุ่น</small><strong>มูลค่า ฿300</strong></div>
-            <div class="price-now">฿99</div>
-          </div>
-          <div class="hero-meta">⏰ รับ 19:30–20:30 · 📍 อารีย์ · เหลือ 3 ถุง</div>
-        </div>
+          <figcaption>ครัวซองต์ โฮลวีต เดนิช อบเช้านี้ เหลือ 3 ถุง</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- PROBLEM -->
-    <section id="problem" class="section">
-      <div class="container">
-        <h2 class="section-title">ปัญหาที่เราเห็น</h2>
-        <p class="section-sub">ร้านเบเกอรี่และคาเฟ่ทำของสดทุกวัน ขายไม่หมดก็ต้องทิ้ง ร้านเล็กไม่มีช่องทางระบายของเหลือ ไม่มีระบบสต็อก และไม่มีงบทำการตลาดออนไลน์</p>
-        <div class="stats">
-          <div class="stat"><div class="num" data-count="9.68" data-dec="2">0</div><div class="unit">ล้านตัน / ปี</div><p>ขยะอาหารในไทยปี 2566 คิดเป็น 36% ของขยะชุมชนทั้งหมด</p><cite>กรมควบคุมมลพิษ ผ่าน สผ.</cite></div>
-          <div class="stat"><div class="num" data-count="146">0</div><div class="unit">กก. / คน / ปี</div><p>ปริมาณขยะอาหารต่อคนต่อปีของคนไทย</p><cite>สผ. (ONEP), 2569</cite></div>
-          <div class="stat"><div class="num" data-count="16" data-suffix="%">0</div><div class="unit">ของรายได้</div><p>ร้านอาหารอาจเสียรายได้สูงสุดถึง 16% ไปกับของที่ต้องทิ้ง</p><cite>Yindii · BOI Smart Visa</cite></div>
-          <div class="stat"><div class="num" data-count="1.05" data-dec="2">0</div><div class="unit">พันล้านตัน</div><p>ขยะอาหารทั่วโลกปี 2565 หรือ 19% ของอาหารที่ถึงมือผู้บริโภค</p><cite>UNEP Food Waste Index 2024</cite></div>
+    <section id="problem" class="sec">
+      <div class="wrap">
+        <h2>ปัญหา</h2>
+        <div class="big-fact">
+          <p class="big-num">9.68 ล้านตัน</p>
+          <p>คือขยะอาหารของไทยในปี 2566 หรือ 36% ของขยะชุมชนทั้งหมด เฉลี่ยคนละ 146 กิโลกรัมต่อปี <span class="src">(กรมควบคุมมลพิษ, สผ.)</span></p>
         </div>
+        <ul class="facts">
+          <li>ร้านอาหารเสียรายได้ไปกับของที่ทิ้งได้ถึง <b>16%</b> <span class="src">(Yindii, BOI)</span></li>
+          <li>ทั่วโลกทิ้งอาหาร <b>1.05 พันล้านตัน</b> ในปี 2565 <span class="src">(UNEP)</span></li>
+        </ul>
 
-        <div class="pain-grid">
-          <div class="pain"><span>🏪</span><h3>ร้านเล็กขาดช่องทางระบาย</h3><p>แอปส่งอาหารไม่เหมาะกับของลดราคาท้ายวัน ค่า GP สูง และไม่มีฟีเจอร์ขายของเหลือ</p></div>
-          <div class="pain"><span>📦</span><h3>ไม่มีระบบบริหารสต็อก</h3><p>ร้านรายย่อยกะปริมาณการอบจากความรู้สึก ไม่มีข้อมูลว่าแต่ละวันเหลือเท่าไหร่และเหลืออะไร</p></div>
-          <div class="pain"><span>📣</span><h3>มองไม่เห็นบนออนไลน์</h3><p>ไม่มีงบและเวลาทำการตลาด ลูกค้าใหม่ไม่รู้ว่ามีร้านดีๆ อยู่ใกล้บ้าน</p></div>
+        <div class="pains">
+          <div class="pain"><i data-lucide="store"></i><h3>ไม่มีช่องทางขายของเหลือ</h3><p>แอปเดลิเวอรี่เก็บค่า GP สูง และไม่ได้ทำมาเพื่อของลดราคาตอนเย็น</p></div>
+          <div class="pain"><i data-lucide="package"></i><h3>ไม่มีระบบสต็อก</h3><p>ร้านเล็กกะปริมาณการอบเอาเอง ไม่รู้ว่าแต่ละวันเหลืออะไรเท่าไหร่</p></div>
+          <div class="pain"><i data-lucide="megaphone"></i><h3>คนไม่รู้จักร้าน</h3><p>ไม่มีงบทำการตลาดออนไลน์ ลูกค้าแถวนั้นจึงไม่รู้ว่ามีร้านอยู่</p></div>
         </div>
       </div>
     </section>
 
-    <!-- HOW -->
-    <section id="how" class="section alt">
-      <div class="container">
-        <h2 class="section-title">ทำงานยังไง</h2>
-        <p class="section-sub">ไม่มีการจัดส่ง ผู้ซื้อมารับเองที่ร้าน ต้นทุนต่ำ ร้านได้ลูกค้าเดินเข้าร้านจริง</p>
-        <div class="steps">
-          <div class="step"><div class="step-n">1</div><h3>ร้านลงของเหลือ</h3><p>ช่วงบ่ายร้านประเมินว่าจะเหลืออะไร แล้วลงขายเป็นรายชิ้นหรือ "ถุงเซอร์ไพรส์" ใช้เวลาไม่ถึง 1 นาที</p></div>
-          <div class="step"><div class="step-n">2</div><h3>ผู้ซื้อจองและจ่าย</h3><p>ผู้ซื้อค้นหาร้านใกล้ตัว จองแล้วจ่ายผ่าน PromptPay หรือบัตร ได้รหัสรับของทันที</p></div>
-          <div class="step"><div class="step-n">3</div><h3>มารับที่ร้าน</h3><p>มารับตามช่วงเวลาที่ร้านกำหนด ซึ่งมักเป็น 30–60 นาทีก่อนปิดร้าน แล้วโชว์รหัสให้ร้านสแกน</p></div>
-          <div class="step"><div class="step-n">4</div><h3>ร้านได้เงิน + ข้อมูล</h3><p>เงินโอนเข้าร้านหลังหักค่าคอมมิชชัน พร้อมรายงานของเหลือรายวัน ช่วยวางแผนการอบ</p></div>
-        </div>
+    <!-- HOW: evening timeline -->
+    <section id="how" class="sec sec-blue">
+      <div class="wrap">
+        <h2>วิธีใช้งาน</h2>
+        <p class="sub">ไม่มีการจัดส่ง ลูกค้ามารับเองที่ร้าน</p>
+        <ol class="timeline">
+          <li><time>16:00</time><h3>ร้านลงของ</h3><p>ดูว่าวันนี้จะเหลืออะไร แล้วลงขายเป็นรายชิ้นหรือถุงเซอร์ไพรส์</p></li>
+          <li><time>17:00</time><h3>ลูกค้าจองและจ่าย</h3><p>เลือกร้านใกล้ๆ จ่ายผ่าน PromptPay หรือบัตร แล้วได้รหัสรับของ</p></li>
+          <li><time>19:30</time><h3>มารับที่ร้าน</h3><p>มารับในช่วงที่ร้านกำหนด ส่วนใหญ่คือ 30-60 นาทีก่อนปิด</p></li>
+          <li><time>21:00</time><h3>ร้านได้เงิน</h3><p>เงินเข้าบัญชีหลังหักค่าคอมมิชชัน พร้อมรายงานของเหลือของวัน</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- DEMO -->
-    <section id="demo" class="section">
-      <div class="container">
-        <h2 class="section-title">ทดลองใช้ต้นแบบ</h2>
-        <p class="section-sub">ต้นแบบที่ใช้งานได้จริงในเบราว์เซอร์ ข้อมูลร้านเป็นข้อมูลสมมติ การจองบันทึกในเครื่องของคุณ</p>
+    <section id="demo" class="sec">
+      <div class="wrap">
+        <h2>ทดลองใช้</h2>
+        <p class="sub">ร้านในเดโมเป็นร้านสมมติ การจองเก็บไว้ในเบราว์เซอร์ของคุณ</p>
 
         <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="buyer">🛒 ผู้ซื้อ</button>
-          <button class="tab" data-tab="orders">🎟️ การจองของฉัน <span class="badge" id="orderCount">0</span></button>
-          <button class="tab" data-tab="shop">🧑‍🍳 หลังร้าน (ร้านค้า)</button>
+          <button class="tab active" data-tab="buyer">ลูกค้า</button>
+          <button class="tab" data-tab="orders">การจองของฉัน <span class="badge" id="orderCount">0</span></button>
+          <button class="tab" data-tab="shop">หลังร้าน</button>
         </div>
 
         <!-- Buyer -->
         <div class="panel active" id="panel-buyer">
           <div class="filters">
-            <input type="search" id="q" placeholder="ค้นหาร้านหรือเมนู เช่น ครัวซองต์, ชีสเค้ก" />
-            <select id="area">
-              <option value="">ทุกย่าน</option>
-            </select>
-            <select id="cat">
+            <input type="search" id="q" placeholder="ค้นหาร้านหรือเมนู" aria-label="ค้นหา" />
+            <select id="area" aria-label="ย่าน"><option value="">ทุกย่าน</option></select>
+            <select id="cat" aria-label="ประเภท">
               <option value="">ทุกประเภท</option>
               <option value="bakery">เบเกอรี่</option>
               <option value="cafe">คาเฟ่</option>
               <option value="dessert">ขนมไทย / ของหวาน</option>
             </select>
-            <select id="sort">
+            <select id="sort" aria-label="เรียงตาม">
               <option value="time">รับเร็วสุด</option>
               <option value="price">ราคาต่ำสุด</option>
               <option value="discount">ลดเยอะสุด</option>
             </select>
           </div>
-          <div class="grid" id="listings"></div>
-          <p class="empty" id="emptyMsg" hidden>ไม่พบรายการที่ตรงกับการค้นหา</p>
+          <div class="shelf" id="listings"></div>
+          <p class="empty" id="emptyMsg" hidden>ไม่พบรายการ ลองเปลี่ยนคำค้นหรือย่าน</p>
         </div>
 
         <!-- Orders -->
@@ -142,43 +134,38 @@
         <!-- Shop -->
         <div class="panel" id="panel-shop">
           <div class="shop-wrap">
-            <div class="card">
-              <h3>ลงขายของเหลือวันนี้</h3>
-              <p class="muted">ตัวอย่างหลังร้านของ "<b id="myShopName">ร้านของฉัน</b>"</p>
-              <form id="listForm" class="form">
-                <label>ชื่อร้าน<input name="shop" required maxlength="40" value="ร้านของฉัน" /></label>
-                <label>ชื่อรายการ<input name="title" required maxlength="50" placeholder="เช่น ถุงเซอร์ไพรส์ขนมปัง" /></label>
-                <label>รายละเอียด<textarea name="desc" maxlength="140" rows="2" placeholder="เช่น ขนมปัง 3–4 ชิ้น อบวันนี้"></textarea></label>
-                <div class="row">
-                  <label>ราคาปกติ (฿)<input name="orig" type="number" min="20" value="300" required /></label>
-                  <label>ส่วนลด<select name="disc"><option>50</option><option selected>60</option><option>70</option></select></label>
-                  <label>จำนวน<input name="qty" type="number" min="1" max="50" value="5" required /></label>
-                </div>
-                <div class="row">
-                  <label>รับตั้งแต่<input name="from" type="time" value="19:00" required /></label>
-                  <label>ถึง<input name="to" type="time" value="20:00" required /></label>
-                  <label>ประเภท<select name="cat"><option value="bakery">เบเกอรี่</option><option value="cafe">คาเฟ่</option><option value="dessert">ของหวาน</option></select></label>
-                </div>
-                <div class="calc" id="shopCalc"></div>
-                <button class="btn btn-primary" type="submit">ลงขายเลย</button>
-              </form>
-            </div>
-            <div>
-              <div class="kpis">
-                <div class="kpi"><small>ขายได้ (ชิ้น/ถุง)</small><b id="kSold">0</b></div>
-                <div class="kpi"><small>รายได้ที่ได้คืน</small><b id="kRev">฿0</b></div>
-                <div class="kpi"><small>อาหารที่ไม่ถูกทิ้ง</small><b id="kKg">0 กก.</b></div>
-                <div class="kpi"><small>CO₂e ที่ลดได้</small><b id="kCo2">0 กก.</b></div>
+            <form id="listForm" class="form">
+              <h3>ลงขายของวันนี้</h3>
+              <p class="muted">หลังร้านของ <b id="myShopName">ร้านของฉัน</b></p>
+              <label>ชื่อร้าน<input name="shop" required maxlength="40" value="ร้านของฉัน" /></label>
+              <label>ชื่อรายการ<input name="title" required maxlength="50" placeholder="เช่น ถุงเซอร์ไพรส์ขนมปัง" /></label>
+              <label>รายละเอียด<textarea name="desc" maxlength="140" rows="2" placeholder="เช่น ขนมปัง 3-4 ชิ้น อบวันนี้"></textarea></label>
+              <div class="row">
+                <label>ราคาปกติ (฿)<input name="orig" type="number" min="20" value="300" required /></label>
+                <label>ส่วนลด (%)<select name="disc"><option>50</option><option selected>60</option><option>70</option></select></label>
+                <label>จำนวน<input name="qty" type="number" min="1" max="50" value="5" required /></label>
               </div>
-              <div class="card">
-                <h3>รายการของร้านวันนี้</h3>
-                <div id="myListings" class="mini-list"><p class="muted">ยังไม่มีรายการ ลองลงขายทางซ้าย แล้วสลับไปแท็บผู้ซื้อเพื่อดูผล</p></div>
+              <div class="row">
+                <label>รับตั้งแต่<input name="from" type="time" value="19:00" required /></label>
+                <label>ถึง<input name="to" type="time" value="20:00" required /></label>
+                <label>ประเภท<select name="cat"><option value="bakery">เบเกอรี่</option><option value="cafe">คาเฟ่</option><option value="dessert">ของหวาน</option></select></label>
               </div>
-              <div class="card insight">
-                <h3>📊 Insight สต็อก (ตัวอย่าง)</h3>
-                <div class="bars" id="wasteBars"></div>
-                <p class="muted small">ของเหลือ 7 วันล่าสุด: วันศุกร์–เสาร์เหลือน้อย ส่วนวันจันทร์เหลือมากสุด จึงแนะนำให้ลดการอบครัวซองต์วันจันทร์ลง 20%</p>
-              </div>
+              <p class="calc" id="shopCalc"></p>
+              <button class="btn btn-ink" type="submit">ลงขาย</button>
+            </form>
+
+            <div class="shop-side">
+              <dl class="kpis">
+                <div><dt>ขายได้</dt><dd id="kSold">0</dd></div>
+                <div><dt>รายได้ร้าน</dt><dd id="kRev">฿0</dd></div>
+                <div><dt>อาหารที่ไม่ถูกทิ้ง</dt><dd id="kKg">0 กก.</dd></div>
+                <div><dt>CO₂e ที่ลดได้</dt><dd id="kCo2">0 กก.</dd></div>
+              </dl>
+              <h3>รายการวันนี้</h3>
+              <div id="myListings" class="mini-list"><p class="muted">ยังไม่มีรายการ</p></div>
+              <h3>ของเหลือ 7 วันล่าสุด <span class="muted small">(ตัวอย่าง)</span></h3>
+              <div class="bars" id="wasteBars"></div>
+              <p class="muted small">วันจันทร์เหลือมากสุด ระบบจึงแนะนำให้อบครัวซองต์วันจันทร์น้อยลง 20%</p>
             </div>
           </div>
         </div>
@@ -186,146 +173,131 @@
     </section>
 
     <!-- BUSINESS MODEL -->
-    <section id="model" class="section alt">
-      <div class="container">
-        <h2 class="section-title">โมเดลธุรกิจ</h2>
-        <p class="section-sub">สมัครฟรี ไม่มีค่าติดตั้ง เราได้เงินเมื่อร้านขายได้เท่านั้น</p>
-        <div class="rev-grid">
-          <div class="rev"><span class="rev-tag">หลัก</span><h3>ค่าคอมมิชชัน 15%</h3><p>หักจากยอดขายแต่ละออเดอร์ ถ้าไม่ขายก็ไม่เสียเงิน ต่ำกว่าค่า GP ของแอปเดลิเวอรี่</p></div>
-          <div class="rev"><span class="rev-tag">เสริม</span><h3>KepTok Plus ฿299/เดือน</h3><p>ระบบสต็อกและรายงานของเหลือ, ติดอันดับในหน้าแรก และส่งแจ้งเตือนถึงผู้ติดตามร้าน</p></div>
-          <div class="rev"><span class="rev-tag">อนาคต</span><h3>ข้อมูล &amp; ESG Report</h3><p>รายงานลดขยะและลด CO₂ ให้แบรนด์เชนและห้าง ใช้ในรายงานความยั่งยืน</p></div>
+    <section id="model" class="sec sec-blue">
+      <div class="wrap">
+        <h2>โมเดลธุรกิจ</h2>
+        <p class="sub">ร้านสมัครฟรี เราได้เงินเมื่อร้านขายได้</p>
+        <div class="revenue">
+          <div><p class="rev-big">15%</p><h3>ค่าคอมมิชชัน</h3><p>รายได้หลัก หักจากยอดขายแต่ละออเดอร์ ต่ำกว่าค่า GP ของแอปเดลิเวอรี่</p></div>
+          <div><p class="rev-big">฿299</p><h3>KepTok Plus ต่อเดือน</h3><p>ระบบสต็อก รายงานของเหลือ ขึ้นหน้าแรก และแจ้งเตือนผู้ติดตามร้าน</p></div>
+          <div><p class="rev-big">ESG</p><h3>รายงานสำหรับแบรนด์เชน</h3><p>ระยะต่อไป ขายตัวเลขขยะและ CO₂ ที่ลดได้ ให้แบรนด์ที่ต้องทำรายงานความยั่งยืน</p></div>
         </div>
 
-        <div class="card calc-card">
-          <h3>🧮 คำนวณรายได้แพลตฟอร์ม</h3>
+        <div class="calc-block">
           <div class="sliders">
-            <label>จำนวนร้านพาร์ทเนอร์ <b id="vShops">300</b><input type="range" id="sShops" min="50" max="3000" step="50" value="300" /></label>
-            <label>ขายได้เฉลี่ยต่อร้านต่อวัน (ถุง) <b id="vBags">6</b><input type="range" id="sBags" min="1" max="20" value="6" /></label>
-            <label>ราคาขายเฉลี่ยต่อถุง (฿) <b id="vPrice">99</b><input type="range" id="sPrice" min="49" max="249" step="10" value="99" /></label>
-            <label>ค่าคอมมิชชัน (%) <b id="vComm">15</b><input type="range" id="sComm" min="5" max="30" value="15" /></label>
-            <label>สัดส่วนร้านที่สมัคร Plus (%) <b id="vPlus">20</b><input type="range" id="sPlus" min="0" max="100" step="5" value="20" /></label>
+            <h3>คำนวณรายได้</h3>
+            <label><span>จำนวนร้าน <b id="vShops">300</b></span><input type="range" id="sShops" min="50" max="3000" step="50" value="300" /></label>
+            <label><span>ถุงที่ขายได้ต่อร้านต่อวัน <b id="vBags">6</b></span><input type="range" id="sBags" min="1" max="20" value="6" /></label>
+            <label><span>ราคาเฉลี่ยต่อถุง (฿) <b id="vPrice">99</b></span><input type="range" id="sPrice" min="49" max="249" step="10" value="99" /></label>
+            <label><span>ค่าคอมมิชชัน (%) <b id="vComm">15</b></span><input type="range" id="sComm" min="5" max="30" value="15" /></label>
+            <label><span>ร้านที่สมัคร Plus (%) <b id="vPlus">20</b></span><input type="range" id="sPlus" min="0" max="100" step="5" value="20" /></label>
           </div>
-          <div class="calc-out">
-            <div><small>GMV / เดือน</small><b id="oGmv">-</b></div>
-            <div><small>รายได้แพลตฟอร์ม / เดือน</small><b id="oRev" class="accent">-</b></div>
-            <div><small>เงินที่ร้านได้คืน / เดือน</small><b id="oShop">-</b></div>
-            <div><small>CO₂e ที่ลดได้ / ปี</small><b id="oCo2">-</b></div>
+          <div class="receipt">
+            <p class="r-head">เก็บตก<br /><small>ประมาณการต่อเดือน</small></p>
+            <dl>
+              <div><dt>ยอดขายรวม</dt><dd id="oGmv">-</dd></div>
+              <div><dt>ร้านได้รับ</dt><dd id="oShop">-</dd></div>
+              <div class="r-total"><dt>รายได้เรา</dt><dd id="oRev">-</dd></div>
+              <div><dt>CO₂e ที่ลดได้ต่อปี</dt><dd id="oCo2">-</dd></div>
+            </dl>
+            <p class="r-foot">คิด 30 วันต่อเดือน และ 2.5 กก. CO₂e ต่อถุง ตามค่าประมาณของ Too Good To Go และ Yindii</p>
           </div>
-          <p class="muted small">สมมติฐาน: 30 วัน/เดือน, 1 ถุง ≈ 2.5 กก. CO₂e (ค่าประมาณที่ Too Good To Go และ Yindii ใช้)</p>
         </div>
 
-        <div class="canvas">
-          <div><h4>ลูกค้า</h4><p>นักศึกษา คนทำงานออฟฟิศ และคนที่ใส่ใจสิ่งแวดล้อมในเมือง</p></div>
-          <div><h4>คุณค่า</h4><p>ร้านได้รายได้ ข้อมูลสต็อก และการตลาด ส่วนผู้ซื้อได้ของดีราคาถูก</p></div>
-          <div><h4>ช่องทาง</h4><p>เว็บแอป (PWA), LINE OA, TikTok/IG และสมาคมร้านเบเกอรี่</p></div>
-          <div><h4>ต้นทุนหลัก</h4><p>ทีมขายลงพื้นที่, ค่า payment gateway (~1.5–3%), server และการตลาด</p></div>
-        </div>
+        <dl class="canvas">
+          <div><dt>ลูกค้า</dt><dd>นักศึกษาและคนทำงานในเมือง</dd></div>
+          <div><dt>สิ่งที่ร้านได้</dt><dd>รายได้เพิ่ม ข้อมูลสต็อก และลูกค้าใหม่</dd></div>
+          <div><dt>ช่องทาง</dt><dd>เว็บแอป, LINE OA, TikTok, IG และสมาคมร้านเบเกอรี่</dd></div>
+          <div><dt>ต้นทุน</dt><dd>ทีมขายลงพื้นที่ ค่า payment gateway ราว 1.5-3% server และการตลาด</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- MARKET -->
-    <section id="market" class="section">
-      <div class="container">
-        <h2 class="section-title">ตลาดนี้พิสูจน์แล้วว่าไปได้</h2>
+    <section id="market" class="sec">
+      <div class="wrap">
+        <h2>มีคนทำแล้วและได้ผล</h2>
         <div class="proof">
-          <div class="proof-card">
-            <h3>Too Good To Go 🇩🇰</h3>
+          <div>
+            <h3>Too Good To Go <small>เดนมาร์ก</small></h3>
             <ul>
-              <li>รายได้ <b>~$162M</b> ในปี 2023</li>
+              <li>รายได้ราว <b>$162M</b> ในปี 2023</li>
               <li>ผู้ใช้ <b>100 ล้านคน</b> ใน 19 ประเทศ</li>
-              <li>คิด <b>$1.79/ถุง</b> + ค่าสมาชิกรายปี $89 (US)</li>
-              <li>ถุงราคา $3.99–9.99</li>
+              <li>ในสหรัฐฯ คิด <b>$1.79 ต่อถุง</b> และค่าสมาชิก $89 ต่อปี</li>
+              <li>ถุงละ $3.99-9.99</li>
             </ul>
           </div>
-          <div class="proof-card">
-            <h3>Yindii 🇹🇭</h3>
+          <div>
+            <h3>Yindii <small>ไทย</small></h3>
             <ul>
-              <li>ช่วยอาหารไว้ได้ <b>1.24 ล้านมื้อ</b></li>
-              <li>ผู้ใช้ <b>490K</b> · <b>1,668 สาขา</b></li>
+              <li>ขายอาหารที่เหลือไปแล้ว <b>1.24 ล้านมื้อ</b></li>
+              <li>ผู้ใช้ <b>490,000 คน</b> และ <b>1,668 สาขา</b></li>
               <li>ร้านได้เงินคืน <b>US$5.57M</b></li>
-              <li>คิดค่าธรรมเนียมเมื่อขายได้ (success fee)</li>
+              <li>คิดค่าธรรมเนียมเมื่อขายได้</li>
             </ul>
           </div>
         </div>
 
-        <h3 class="sub-h">จุดต่างของเก็บตก</h3>
+        <h3 class="table-h">เก็บตกต่างจากคนอื่นยังไง</h3>
         <div class="table-wrap">
           <table class="compare">
-            <thead><tr><th></th><th>เก็บตก</th><th>Yindii</th><th>Too Good To Go</th><th>แอปเดลิเวอรี่</th></tr></thead>
+            <thead><tr><th></th><th class="us">เก็บตก</th><th>Yindii</th><th>Too Good To Go</th><th>แอปเดลิเวอรี่</th></tr></thead>
             <tbody>
-              <tr><td>กลุ่มร้านหลัก</td><td class="y">ร้านเบเกอรี่/คาเฟ่รายย่อย</td><td>แบรนด์ใหญ่, เชน, โรงแรม</td><td>เชน, ซูเปอร์ฯ (ยังไม่มีในไทย)</td><td>ร้านอาหารทั่วไป</td></tr>
-              <tr><td>ระบบสต็อก/ข้อมูลของเหลือ</td><td class="y">✔ มีในตัว</td><td>–</td><td>บางส่วน</td><td>–</td></tr>
-              <tr><td>การตลาดให้ร้าน (ผู้ติดตาม/แจ้งเตือน)</td><td class="y">✔ โปรไฟล์ร้าน + LINE</td><td>บางส่วน</td><td>✔ Favourites</td><td>ต้องจ่ายค่าโฆษณา</td></tr>
-              <tr><td>ขายรายชิ้น + ถุงเซอร์ไพรส์</td><td class="y">✔ ทั้งสองแบบ</td><td>ถุงเซอร์ไพรส์</td><td>ถุงเซอร์ไพรส์</td><td>รายชิ้น ราคาเต็ม</td></tr>
-              <tr><td>ค่าธรรมเนียม</td><td class="y">15%, ไม่มีค่าแรกเข้า</td><td>success fee</td><td>ต่อถุง + รายปี</td><td>GP ~30%</td></tr>
+              <tr><th>ร้านกลุ่มหลัก</th><td class="us">เบเกอรี่และคาเฟ่รายย่อย</td><td>แบรนด์ใหญ่ เชน โรงแรม</td><td>เชนและซูเปอร์ฯ (ยังไม่มีในไทย)</td><td>ร้านอาหารทั่วไป</td></tr>
+              <tr><th>ระบบสต็อก</th><td class="us">มี</td><td>ไม่มี</td><td>บางส่วน</td><td>ไม่มี</td></tr>
+              <tr><th>การตลาดให้ร้าน</th><td class="us">โปรไฟล์ร้านและแจ้งเตือนผ่าน LINE</td><td>บางส่วน</td><td>มีร้านโปรด</td><td>ต้องซื้อโฆษณา</td></tr>
+              <tr><th>รูปแบบการขาย</th><td class="us">รายชิ้นและถุงเซอร์ไพรส์</td><td>ถุงเซอร์ไพรส์</td><td>ถุงเซอร์ไพรส์</td><td>รายชิ้น ราคาเต็ม</td></tr>
+              <tr><th>ค่าธรรมเนียม</th><td class="us">15% ไม่มีค่าแรกเข้า</td><td>คิดเมื่อขายได้</td><td>ต่อถุง และรายปี</td><td>GP ราว 30%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted small">ข้อมูลคู่แข่งรวบรวมจากเว็บไซต์และข่าวสาธารณะ (ดูแหล่งอ้างอิง) ตัวเลขของ Yindii เป็นตัวเลขสะสมที่บริษัทรายงานเอง</p>
+        <p class="muted small">ตัวเลขของ Yindii เป็นยอดสะสมที่บริษัทรายงานเอง</p>
       </div>
     </section>
 
     <!-- SDGs -->
-    <section id="sdgs" class="section alt">
-      <div class="container">
-        <h2 class="section-title">เชื่อมโยงกับ SDGs</h2>
-        <div class="sdg-grid">
-          <div class="sdg" style="--c:#BF8B2E"><b>12</b><h4>การผลิตและบริโภคที่ยั่งยืน</h4><p>เป้า 12.3: ลดขยะอาหารต่อหัวลงครึ่งหนึ่งภายในปี 2030 ทั้งระดับค้าปลีกและผู้บริโภค</p></div>
-          <div class="sdg" style="--c:#3F7E44"><b>13</b><h4>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</h4><p>อาหารที่ไม่ถูกทิ้งช่วยลดก๊าซมีเทนจากหลุมฝังกลบ ประมาณ 2.5 กก. CO₂e ต่อถุง</p></div>
-          <div class="sdg" style="--c:#A21942"><b>8</b><h4>งานที่มีคุณค่าและเศรษฐกิจ</h4><p>เพิ่มรายได้และความอยู่รอดให้ SME ร้านเบเกอรี่และคาเฟ่ท้องถิ่น</p></div>
-          <div class="sdg" style="--c:#DDA63A"><b>2</b><h4>ขจัดความหิวโหย</h4><p>อาหารคุณภาพราคาเข้าถึงได้ และต่อยอดบริจาคของที่ขายไม่หมดให้มูลนิธิ</p></div>
-        </div>
+    <section id="sdgs" class="sec sec-blue">
+      <div class="wrap">
+        <h2>SDGs ที่เกี่ยวข้อง</h2>
+        <ul class="sdgs">
+          <li style="--c:#BF8B2E"><b>12</b><div><h3>การผลิตและบริโภคที่ยั่งยืน</h3><p>เป้า 12.3 ลดขยะอาหารต่อหัวลงครึ่งหนึ่งภายในปี 2030</p></div></li>
+          <li style="--c:#3F7E44"><b>13</b><div><h3>รับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</h3><p>อาหารที่ไม่ไปหลุมฝังกลบลดก๊าซมีเทน ราว 2.5 กก. CO₂e ต่อถุง</p></div></li>
+          <li style="--c:#A21942"><b>8</b><div><h3>งานที่มีคุณค่าและเศรษฐกิจ</h3><p>ร้านเบเกอรี่และคาเฟ่ท้องถิ่นมีรายได้เพิ่ม</p></div></li>
+          <li style="--c:#DDA63A"><b>2</b><div><h3>ขจัดความหิวโหย</h3><p>คนเข้าถึงอาหารคุณภาพในราคาถูก ของที่ขายไม่หมดส่งต่อให้มูลนิธิได้</p></div></li>
+        </ul>
       </div>
     </section>
 
     <!-- ROADMAP -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">แผนการดำเนินงาน</h2>
-        <div class="roadmap">
-          <div class="rm"><span>Q1</span><h4>Pilot</h4><p>30 ร้านในย่านมหาวิทยาลัย (รังสิต, สามย่าน) ทีมลงพื้นที่ onboard เอง</p></div>
-          <div class="rm"><span>Q2</span><h4>Product-Market Fit</h4><p>เพิ่มระบบสต็อก, LINE OA แจ้งเตือน และวัด repeat rate</p></div>
-          <div class="rm"><span>Q3–Q4</span><h4>ขยายกรุงเทพฯ</h4><p>300 ร้าน, เปิด KepTok Plus และพาร์ทเนอร์กับคอนโด/ออฟฟิศ</p></div>
-          <div class="rm"><span>ปีที่ 2</span><h4>หัวเมืองใหญ่</h4><p>เชียงใหม่, ขอนแก่น, ภูเก็ต และ ESG report ให้แบรนด์เชน</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOURCES -->
-    <section id="sources" class="section alt">
-      <div class="container">
-        <h2 class="section-title">แหล่งอ้างอิง</h2>
-        <ol class="sources">
-          <li><a href="https://www.onep.go.th/?p=111747" target="_blank" rel="noopener">สผ. (ONEP): 'ขยะอาหาร' ปี 69 สูญเงินทะลุ 18 ล้านล้าน</a> · 9.68 ล้านตัน, 146 กก./คน/ปี (อ้างข้อมูลกรมควบคุมมลพิษ ปี 2566)</li>
-          <li><a href="https://www.pcd.go.th/wp-content/uploads/2024/08/pcdnew-2024-08-28_07-32-12_887627.pdf" target="_blank" rel="noopener">กรมควบคุมมลพิษ: แผนที่นำทางการจัดการขยะอาหาร 2566–2573</a></li>
-          <li><a href="https://wedocs.unep.org/bitstream/handle/20.500.11822/45275/Food-Waste-Index-2024-key-messages.pdf?sequence=8" target="_blank" rel="noopener">UNEP Food Waste Index Report 2024: Key messages</a></li>
-          <li><a href="https://www.yindii.co/#impact" target="_blank" rel="noopener">Yindii: Impact</a> · มื้ออาหาร, ผู้ใช้, ร้าน, รายได้ที่ร้านได้คืน</li>
-          <li><a href="https://smart-visa.boi.go.th/smart/pages/startup-63000030e.html" target="_blank" rel="noopener">BOI Smart Visa: Yindii (Watawaste Co. Ltd)</a> · ร้านเสียรายได้สูงสุด 16% ไปกับของเหลือ</li>
-          <li><a href="https://www.nbcmiami.com/news/business/money-report/this-startup-brings-in-162-million-a-year-helping-people-find-food-at-huge-discounts-its-the-most-genius-app/3473838/" target="_blank" rel="noopener">CNBC/NBC: Too Good To Go brings in $162 million a year</a></li>
-          <li><a href="https://productmint.com/too-good-to-go-business-model/" target="_blank" rel="noopener">ProductMint: Too Good To Go Business Model</a> · โมเดลค่าธรรมเนียม, เวลารับของ, 2.5 กก. CO₂e/ถุง</li>
-          <li><a href="https://happygrocers.co/" target="_blank" rel="noopener">Happy Grocers</a> · ตัวอย่าง Surplus Set ลด 60% ในตลาดไทย</li>
-          <li><a href="https://www.unep.org/news-and-stories/story/bangkok-tech-startups-take-food-waste" target="_blank" rel="noopener">UNEP: In Bangkok, tech startups take on food waste</a></li>
+    <section class="sec">
+      <div class="wrap">
+        <h2>แผนงาน</h2>
+        <ol class="roadmap">
+          <li><span>Q1</span><h3>ทดลอง</h3><p>30 ร้านแถวมหาวิทยาลัย ที่รังสิตและสามย่าน</p></li>
+          <li><span>Q2</span><h3>ปรับสินค้า</h3><p>เพิ่มระบบสต็อกและแจ้งเตือนผ่าน LINE OA แล้ววัดว่าลูกค้ากลับมาซื้อซ้ำแค่ไหน</p></li>
+          <li><span>Q3-Q4</span><h3>ขยายทั่วกรุงเทพฯ</h3><p>300 ร้าน เปิด KepTok Plus และร่วมกับคอนโดและออฟฟิศ</p></li>
+          <li><span>ปีที่ 2</span><h3>หัวเมืองใหญ่</h3><p>เชียงใหม่ ขอนแก่น ภูเก็ต และเริ่มขายรายงาน ESG ให้แบรนด์เชน</p></li>
         </ol>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>🥐 เก็บตก KepTok · ต้นแบบสำหรับการแข่งขัน Case SDGs · ทีม KA OPPA</p>
-      <p class="muted small">ร้านค้าในต้นแบบเป็นข้อมูลสมมติ ไม่มีการชำระเงินจริง</p>
+    <div class="wrap">
+      <p class="logo">เก็บตก</p>
+      <p>ทีม KA OPPA, Case SDGs</p>
+      <p class="small">ร้านในเดโมเป็นร้านสมมติ ไม่มีการตัดเงินจริง</p>
     </div>
   </footer>
 
-  <!-- Reserve modal -->
   <div class="modal" id="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true">
-      <button class="modal-x" id="modalClose" aria-label="ปิด">×</button>
+      <button class="modal-x" id="modalClose" aria-label="ปิด"><i data-lucide="x"></i></button>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="js/app.js"></script>
 </body>
