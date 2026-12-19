@@ -72,7 +72,7 @@
       <article class="card ${l.qty ? "" : "soldout"}">
         <div class="c-media">
           ${l.img ? `<img src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.title)}" loading="lazy">` : `<span class="c-icon">${ic(l.icon)}</span>`}
-          <span class="sticker">ลด<br><b>${pct(l)}%</b></span>
+          <span class="off off-card">ลด ${pct(l)}%</span>
           ${l.isNew ? '<span class="c-new">ใหม่</span>' : ""}
           <span class="c-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty : "หมดแล้ว"}</span>
         </div>
