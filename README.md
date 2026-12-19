@@ -1,4 +1,4 @@
-# เก็บตก KepTok 🥐
+# เก็บตก KepTok 
 
 Prototype for the Case SDGs competition: a marketplace where bakeries and cafés sell their end-of-day surplus at a discount. Buyers reserve and pay online, then pick up at the shop.
 
