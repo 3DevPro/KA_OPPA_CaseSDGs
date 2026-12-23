@@ -1,10 +1,12 @@
-/* KepTok shop back office. Shares the marketplace state (keptok_v4) with index.html,
-   and keeps the shop's own stock in keptok_admin_v1. No backend. */
+/* KepTok shop back office. Shares the marketplace state (keptok_v5) with index.html,
+   and keeps the shop's own stock in keptok_admin_v2. No backend.
+   Leftovers go on sale as Surprise Boxes: a box listing has `pack` pieces per box and
+   `alloc` = {productId: pieces taken from that product's stock} for all its boxes. */
 (() => {
   "use strict";
 
-  const STORE_KEY = "keptok_v4";
-  const ADMIN_KEY = "keptok_admin_v1";
+  const STORE_KEY = "keptok_v5";
+  const ADMIN_KEY = "keptok_admin_v2";
   const SHOP = "บ้านอบอุ่น เบเกอรี่", AREA = "อารีย์";
   const COMMISSION = 0.15;
   const KG_PER_PIECE = 0.12; // assumption: average weight of one bakery item
@@ -19,9 +21,9 @@
   ];
   // Walk-in pickups so the queue is not empty on first visit. Kept out of the shared state.
   const SAMPLE_ORDERS = [
-    { id: "x1", code: "BK7Q", title: "ถุงเซอร์ไพรส์ขนมปัง", n: 1, total: 99, from: "19:30", to: "20:30", picked: false, who: "คุณมายด์", method: "promptpay" },
-    { id: "x2", code: "HT4M", title: "ถุงเซอร์ไพรส์ขนมปัง", n: 2, total: 198, from: "19:30", to: "20:30", picked: false, who: "คุณต้น", method: "card" },
-    { id: "x3", code: "RW9P", title: "ถุงเซอร์ไพรส์ขนมปัง", n: 1, total: 99, from: "19:30", to: "20:30", picked: true, who: "คุณแพร", method: "promptpay" },
+    { id: "x1", code: "BK7Q", title: "Surprise Box", n: 1, total: 99, from: "19:30", to: "20:30", picked: false, who: "คุณมายด์", method: "promptpay" },
+    { id: "x2", code: "HT4M", title: "Surprise Box", n: 2, total: 198, from: "19:30", to: "20:30", picked: false, who: "คุณต้น", method: "card" },
+    { id: "x3", code: "RW9P", title: "Surprise Box", n: 1, total: 99, from: "19:30", to: "20:30", picked: true, who: "คุณแพร", method: "promptpay" },
   ];
   // Previous 6 days, in pieces. Today is computed live.
   const HISTORY = [
@@ -63,7 +65,43 @@
   const webOrders = () => shared.orders.filter(o => myIds().has(o.listingId)).map(o => ({ ...o, who: "ลูกค้าเว็บ", web: true }));
   const allOrders = () => [...webOrders(), ...admin.samples];
   const reservedOf = (l) => shared.orders.filter(o => o.listingId === l.id).reduce((s, o) => s + o.n, 0);
-  const soldUnits = () => myListings().filter(l => l.productId).reduce((s, l) => s + reservedOf(l) * (l.pack || 1), 0);
+  const isBox = (l) => Boolean(l.alloc);
+  const soldUnits = () => myListings().filter(isBox).reduce((s, l) => s + reservedOf(l) * l.pack, 0);
+  const totalLeft = () => admin.products.reduce((s, p) => s + Math.max(0, left(p)), 0);
+  const byLeft = () => [...admin.products].sort((a, b) => left(b) - left(a));
+  // value of one box at normal prices, from the average price of the pieces that would go in
+  const boxValue = (pack) => {
+    const n = totalLeft(); if (!n) return 0;
+    return Math.round(admin.products.reduce((s, p) => s + Math.max(0, left(p)) * p.price, 0) / n * pack);
+  };
+  // move n leftover pieces into box l one at a time, always from the product with most left,
+  // so boxes mix products and stock levels even out
+  function take(l, n) {
+    for (; n > 0; n--) {
+      const p = byLeft()[0];
+      if (!p || left(p) < 1) break;
+      p.listed += 1; l.alloc[p.id] = (l.alloc[p.id] || 0) + 1;
+    }
+  }
+  // the unsold pieces of box l by product (largest share first), without changing anything
+  function unsoldParts(l) {
+    let n = l.qty * l.pack; const out = {};
+    for (const [pid, c] of Object.entries(l.alloc).sort((a, b) => b[1] - a[1])) {
+      const k = Math.min(n, c); if (k) { out[pid] = k; n -= k; }
+      if (!n) break;
+    }
+    return out;
+  }
+  // return n pieces of box l to stock
+  function give(l, n) {
+    for (const [pid, c] of Object.entries(l.alloc).sort((a, b) => b[1] - a[1])) {
+      const k = Math.min(n, c); if (!k) continue;
+      const p = admin.products.find(x => x.id === pid);
+      if (p) p.listed -= k;
+      l.alloc[pid] -= k; n -= k;
+      if (!n) break;
+    }
+  }
 
   $("#today").textContent = new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
@@ -95,7 +133,7 @@
     const baked = P.reduce((s, p) => s + p.baked, 0);
     const store = P.reduce((s, p) => s + p.soldStore, 0);
     const rem = P.reduce((s, p) => s + left(p), 0);
-    const listedUnsold = myListings().filter(l => l.productId).reduce((s, l) => s + l.qty * (l.pack || 1), 0);
+    const listedUnsold = myListings().filter(isBox).reduce((s, l) => s + l.qty * l.pack, 0);
     const rescued = soldUnits();
     const handed = P.reduce((s, p) => s + p.donated, 0);
     const wasted = P.reduce((s, p) => s + p.wasted, 0);
@@ -127,7 +165,7 @@
     const pend = orders.filter(o => !o.picked).length;
     if (pend) todo.push(`<li><span class="dot"></span><div><b>รอลูกค้ามารับ ${pend} ออเดอร์</b><small>ตรวจรหัสก่อนส่งของ</small></div><button class="btn btn-line btn-sm" data-go="orders">ดูคิว</button></li>`);
     myListings().filter(l => l.qty > 0 && l.qty <= 1 && !l.paused).forEach(l =>
-      todo.push(`<li><span class="dot"></span><div><b>${esc(l.title)} เหลือชุดสุดท้าย</b><small>เพิ่มจำนวนได้ถ้ายังมีของ</small></div><button class="btn btn-line btn-sm" data-go="listings">ดูรายการ</button></li>`));
+      todo.push(`<li><span class="dot"></span><div><b>${esc(l.title)} เหลือกล่องสุดท้าย</b><small>จัดเพิ่มได้ถ้ายังมีของ</small></div><button class="btn btn-line btn-sm" data-go="listings">ดูรายการ</button></li>`));
     if (!admin.closed) todo.push(`<li><span class="dot"></span><div><b>ปิดยอดหลังร้านปิด</b><small>บันทึกของที่ส่งต่อหรือทิ้ง เพื่อใช้ทำรายงาน</small></div><button class="btn btn-line btn-sm" data-close>ปิดยอด</button></li>`);
     $("#todo").innerHTML = todo.join("") || `<li class="empty-li">ไม่มีอะไรค้าง</li>`;
   }
@@ -152,14 +190,14 @@
   function renderListings() {
     const L = myListings();
     $("#listTbl tbody").innerHTML = L.length ? L.map(l => `<tr class="${l.paused ? "paused" : ""}">
-        <td><b>${esc(l.title)}</b>${l.pack > 1 ? `<small>ชุดละ ${l.pack} ชิ้น</small>` : ""}</td>
+        <td><b>${esc(l.title)}</b>${l.pack ? `<small>กล่องละ ${l.pack} ชิ้น</small>` : ""}</td>
         <td>${baht(l.price)} <s class="muted small">${baht(l.orig)}</s></td>
         <td><div class="step"><button data-lq="${esc(l.id)}" data-d="-1" aria-label="ลด" ${l.qty < 1 ? "disabled" : ""}>−</button><b>${l.qty}</b><button data-lq="${esc(l.id)}" data-d="1" aria-label="เพิ่ม">+</button></div></td>
         <td>${reservedOf(l)}</td>
         <td>${esc(l.from)}-${esc(l.to)}</td>
         <td><label class="switch"><input type="checkbox" data-pause="${esc(l.id)}" ${l.paused ? "" : "checked"}><span></span>${l.paused ? "พัก" : l.qty ? "เปิดขาย" : "ขายหมด"}</label></td>
         <td><button class="linkish danger" data-del="${esc(l.id)}">ลบ</button></td>
-      </tr>`).join("") : `<tr><td colspan="7" class="muted">ยังไม่มีรายการ กด "ลงขายของเหลือ" เพื่อเริ่ม</td></tr>`;
+      </tr>`).join("") : `<tr><td colspan="7" class="muted">ยังไม่มีรายการ กด "จัด Surprise Box" เพื่อเริ่ม</td></tr>`;
   }
 
   function renderOrders() {
@@ -219,19 +257,18 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-  // list leftovers from one product on KepTok
-  function openList(pid) {
-    const avail = admin.products.filter(p => left(p) > 0);
-    if (!avail.length) { toast("ไม่มีของเหลือให้ลงขาย"); return; }
-    const p0 = admin.products.find(p => p.id === pid && left(p) > 0) || avail[0];
+  // pack leftovers into Surprise Boxes. Each box mixes whatever is left, so it is not tied to one product.
+  function openList() {
+    const pieces = totalLeft();
+    if (pieces < 1) { toast("ไม่มีของเหลือให้ลงขาย"); return; }
     openModal(`
-      <h3>ลงขายของเหลือ</h3>
+      <h3>จัด Surprise Box</h3>
+      <p class="muted small">ระบบหยิบของจากสต็อกที่เหลือ เริ่มจากอย่างที่เหลือมากสุด ลูกค้าเห็นแค่ชื่อร้านและราคา</p>
       <form class="form plain" id="lf">
-        <label>สินค้า<select name="pid">${avail.map(p => `<option value="${p.id}" ${p.id === p0.id ? "selected" : ""}>${esc(p.name)} (เหลือ ${left(p)})</option>`).join("")}</select></label>
         <div class="row">
-          <label>ชิ้นต่อชุด<input name="pack" type="number" min="1" max="10" value="1"></label>
-          <label>จำนวนชุด<input name="qty" type="number" min="1" value="1"></label>
-          <label>ส่วนลด<select name="disc"><option value="50">50%</option><option value="60" selected>60%</option><option value="70">70%</option></select></label>
+          <label>ชิ้นต่อกล่อง<input name="pack" type="number" min="1" max="12" value="${Math.min(4, pieces)}"></label>
+          <label>จำนวนกล่อง<input name="qty" type="number" min="1" value="1"></label>
+          <label>ราคาขายต่อกล่อง<input name="price" type="number" min="1" placeholder="ร้านตั้งเอง" required></label>
         </div>
         <div class="row">
           <label>รับตั้งแต่<input name="from" type="time" value="19:30"></label>
@@ -243,31 +280,35 @@
       </form>`);
     const f = $("#lf");
     const calc = () => {
-      const p = admin.products.find(x => x.id === f.pid.value);
       const pack = Math.max(1, +f.pack.value || 1);
-      const maxQ = Math.floor(left(p) / pack);
+      const maxQ = Math.floor(totalLeft() / pack);
       f.qty.max = maxQ; if (+f.qty.value > maxQ) f.qty.value = maxQ;
-      const price = Math.round(p.price * pack * (1 - f.disc.value / 100));
-      $("#lfCalc").innerHTML = maxQ < 1 ? "ของเหลือไม่พอสำหรับชุดขนาดนี้"
-        : `ชุดละ <b>${baht(price)}</b> จาก ${baht(p.price * pack)}. ขายหมด ${f.qty.value} ชุด ร้านได้ <b>${baht(price * f.qty.value * (1 - COMMISSION))}</b>`;
+      const value = boxValue(pack), price = +f.price.value;
+      // Each shop sets its own price; the only rule is that it is below the normal price.
+      f.price.setCustomValidity(price && price >= value ? "ต้องต่ำกว่าราคาปกติ" : "");
+      $("#lfCalc").innerHTML = maxQ < 1 ? "ของเหลือไม่พอสำหรับกล่องขนาดนี้"
+        : `ได้สูงสุด ${maxQ} กล่อง ราคาปกติกล่องละราว ${baht(value)}. ` + (!price ? "กำหนดส่วนลดได้ตามสะดวก ขอแค่ต่ำกว่าราคาปกติ"
+          : price >= value ? "ราคาขายต้องต่ำกว่าราคาปกติ"
+          : `ขายหมด ${f.qty.value} กล่อง ร้านได้ <b>${baht(price * f.qty.value * (1 - COMMISSION))}</b>`);
     };
-    if (left(p0) > 1) { f.qty.value = left(p0); }
+    f.qty.value = Math.max(1, Math.floor(pieces / Math.max(1, +f.pack.value)));
     calc(); f.addEventListener("input", calc);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      const p = admin.products.find(x => x.id === f.pid.value);
       const pack = Math.max(1, +f.pack.value || 1), qty = +f.qty.value;
-      if (qty < 1 || qty * pack > left(p)) { toast("ของเหลือไม่พอ"); return; }
+      if (qty < 1 || qty * pack > totalLeft()) { toast("ของเหลือไม่พอ"); return; }
       if (f.from.value >= f.to.value) { toast("เวลาเริ่มต้องก่อนเวลาสิ้นสุด"); return; }
-      const orig = p.price * pack;
-      shared.listings.unshift({
-        id: "a" + Date.now(), shop: SHOP, area: AREA, cat: p.cat, icon: p.icon, img: p.img,
-        title: pack > 1 ? `${p.name} ${pack} ชิ้น` : p.name, desc: "อบวันนี้ จากหลังบ้านร้าน",
-        orig, price: Math.round(orig * (1 - f.disc.value / 100)), qty, initQty: qty, pack, productId: p.id,
+      const value = boxValue(pack), price = +f.price.value, main = byLeft()[0];
+      if (price < 1 || price >= value) { toast("ราคาขายต้องต่ำกว่าราคาปกติ"); return; }
+      const l = {
+        id: "a" + Date.now(), shop: SHOP, area: AREA, cat: main.cat, icon: "gift", img: main.img,
+        title: "Surprise Box", desc: "",
+        orig: value, price, qty, initQty: qty, pack, alloc: {},
         from: f.from.value, to: f.to.value, isNew: true,
-      });
-      p.listed += qty * pack;
-      save(); closeModal(); render(); toast(`ลงขาย ${p.name} ${qty} ชุดแล้ว`);
+      };
+      take(l, qty * pack);
+      shared.listings.unshift(l);
+      save(); closeModal(); render(); toast(`ลง Surprise Box ${qty} กล่องแล้ว`);
     });
   }
 
@@ -294,12 +335,13 @@
   }
 
   function openCloseDay() {
-    const unsold = myListings().filter(l => l.productId && l.qty > 0);
-    const rows = admin.products.map(p => ({ p, n: left(p) + unsold.filter(l => l.productId === p.id).reduce((s, l) => s + l.qty * (l.pack || 1), 0) })).filter(r => r.n > 0);
+    const unsold = myListings().filter(l => isBox(l) && l.qty > 0);
+    const parts = unsold.map(unsoldParts);
+    const rows = admin.products.map(p => ({ p, n: left(p) + parts.reduce((s, m) => s + (m[p.id] || 0), 0) })).filter(r => r.n > 0);
     openModal(`
       <h3>ปิดยอดวันนี้</h3>
       <p class="muted">เลือกว่าของที่เหลือแต่ละอย่างไปไหน ข้อมูลนี้ใช้ทำรายงานและคำแนะนำการอบ</p>
-      ${unsold.length ? `<p class="note">${ic("info")} รายการบน KepTok ที่ยังไม่มีคนจอง ${unsold.reduce((s, l) => s + l.qty * (l.pack || 1), 0)} ชิ้น จะถูกปิดและนับรวมด้านล่าง</p>` : ""}
+      ${unsold.length ? `<p class="note">${ic("info")} Surprise Box ที่ยังไม่มีคนจอง ${unsold.reduce((s, l) => s + l.qty, 0)} กล่อง (${unsold.reduce((s, l) => s + l.qty * l.pack, 0)} ชิ้น) จะถูกปิดและนับรวมด้านล่าง</p>` : ""}
       <form id="cf" class="close-list">
         ${rows.length ? rows.map(({ p, n }) => `<div class="cl"><b>${esc(p.name)}</b><span>${n} ชิ้น</span>
             <select name="${p.id}" data-n="${n}" aria-label="${esc(p.name)} ไปไหน"><option value="donated">ส่งมูลนิธิ</option><option value="wasted">ทิ้ง</option></select></div>`).join("")
@@ -309,8 +351,7 @@
     $("#cf").addEventListener("submit", (e) => {
       e.preventDefault();
       unsold.forEach(l => {
-        const p = admin.products.find(x => x.id === l.productId);
-        if (p) p.listed -= l.qty * (l.pack || 1);
+        give(l, l.qty * l.pack);
         l.qty = 0; l.paused = true;
       });
       $$("select", e.target).forEach(s => {
@@ -337,18 +378,16 @@
     }
     if (t.dataset.lq) {
       const l = shared.listings.find(x => x.id === t.dataset.lq);
-      const p = l.productId && admin.products.find(x => x.id === l.productId);
-      const d = +t.dataset.d, pack = l.pack || 1;
-      if (d > 0 && p && left(p) < pack) { toast("สต็อกหน้าร้านไม่พอ"); return; }
+      const d = +t.dataset.d;
+      if (d > 0 && isBox(l) && totalLeft() < l.pack) { toast("ของเหลือไม่พอจัดอีกกล่อง"); return; }
       if (d < 0 && l.qty < 1) return;
+      if (isBox(l)) { if (d > 0) take(l, l.pack); else give(l, l.pack); }
       l.qty += d; l.initQty = (l.initQty || l.qty) + d;
-      if (p) p.listed += d * pack;
       save(); render(); return;
     }
     if (t.dataset.del) {
       const l = shared.listings.find(x => x.id === t.dataset.del);
-      const p = l.productId && admin.products.find(x => x.id === l.productId);
-      if (p) p.listed -= l.qty * (l.pack || 1);
+      if (isBox(l)) give(l, l.qty * l.pack);
       shared.listings = shared.listings.filter(x => x !== l);
       save(); render(); toast("ลบรายการแล้ว ของที่ยังไม่ขายกลับเข้าสต็อก"); return;
     }
@@ -393,7 +432,7 @@
   $("#addProdBtn").addEventListener("click", openAddProduct);
   $("#resetBtn").addEventListener("click", () => {
     admin = freshAdmin();
-    shared.listings = shared.listings.filter(l => !l.productId);
+    shared.listings = shared.listings.filter(l => !isBox(l));
     save(); render(); toast("รีเซ็ตสต็อกเดโมแล้ว");
   });
 

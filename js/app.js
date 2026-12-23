@@ -2,10 +2,10 @@
 (() => {
   "use strict";
 
-  const CO2_PER_BAG = 2.5; // kg CO2e per rescued bag (TGTG / Yindii estimate)
-  const KG_PER_BAG = 1;    // assumption: ~1 kg of food per bag
+  const CO2_PER_BAG = 2.5; // kg CO2e per rescued box (TGTG / Yindii estimate)
+  const KG_PER_BAG = 1;    // assumption: ~1 kg of food per box
   const COMMISSION = 0.15;
-  const STORE_KEY = "keptok_v4";
+  const STORE_KEY = "keptok_v5"; // v5: listings became Surprise Boxes
 
   const SEED = window.KEPTOK_SEED;
   const CAT_ICON = { bakery: "croissant", cafe: "coffee", dessert: "cake" };
@@ -72,16 +72,15 @@
       <article class="card ${l.qty ? "" : "soldout"}">
         <div class="c-media">
           ${l.img ? `<img src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.title)}" loading="lazy">` : `<span class="c-icon">${ic(l.icon)}</span>`}
-          <span class="off off-card">ลด ${pct(l)}%</span>
+          <span class="off off-card">ราคาลด</span>
           ${l.isNew ? '<span class="c-new">ใหม่</span>' : ""}
-          <span class="c-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty : "หมดแล้ว"}</span>
+          <span class="c-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty + " กล่อง" : "หมดแล้ว"}</span>
         </div>
         <p class="c-shop">${esc(l.shop)} <span>${esc(l.area)}</span></p>
         <h3 class="c-title">${esc(l.title)}</h3>
-        <p class="c-desc">${esc(l.desc)}</p>
         <p class="c-time">${ic("clock")} รับวันนี้ ${esc(l.from)}-${esc(l.to)}</p>
         <div class="c-foot">
-          <span class="price">${baht(l.price)}<s>${baht(l.orig)}</s></span>
+          <span class="price">${baht(l.price)}<s title="ราคาปกติ">${baht(l.orig)}</s></span>
           <button class="btn btn-ink btn-sm" data-reserve="${esc(l.id)}" ${l.qty ? "" : "disabled"} aria-label="จอง ${esc(l.title)}">จอง</button>
         </div>
       </article>`).join("");
@@ -109,7 +108,7 @@
       body.innerHTML = `
         <h3 class="ih">${ic(l.icon)} ${esc(l.title)}</h3>
         <p class="muted">${esc(l.shop)}, ${esc(l.area)}<br>รับวันนี้ ${esc(l.from)}-${esc(l.to)}</p>
-        <div class="qty"><button data-q="-1">−</button><b>${n}</b><button data-q="1">+</button><span class="muted small">เหลือ ${l.qty}</span></div>
+        <div class="qty"><button data-q="-1">−</button><b>${n}</b><button data-q="1">+</button><span class="muted small">กล่อง (เหลือ ${l.qty})</span></div>
         <b>ชำระเงิน</b>
         <div class="pay-opts">
           <label><input type="radio" name="pay" value="promptpay" checked> ${ic("qr-code")} PromptPay</label>
@@ -184,7 +183,7 @@
     const bags = state.orders.reduce((s, o) => s + o.n, 0);
     el.innerHTML = `
       <div class="impact">
-        ${ic("leaf")} คุณช่วยอาหารไว้ <b>${bags}</b> ถุง ประหยัด <b>${baht(saved)}</b> ลด CO₂e <b>${(bags * CO2_PER_BAG).toFixed(1)} กก.</b>
+        ${ic("leaf")} คุณช่วยอาหารไว้ <b>${bags}</b> กล่อง ประหยัด <b>${baht(saved)}</b> ลด CO₂e <b>${(bags * CO2_PER_BAG).toFixed(1)} กก.</b>
       </div>` +
       state.orders.map(o => `
         <div class="order ${o.picked ? "done" : ""}">
@@ -207,28 +206,31 @@
   const form = $("#listForm");
   const shopCalc = () => {
     const f = new FormData(form);
-    const orig = Number(f.get("orig")) || 0, disc = Number(f.get("disc")), qty = Number(f.get("qty")) || 0;
-    const price = Math.round(orig * (1 - disc / 100));
+    const orig = Number(f.get("orig")) || 0, price = Number(f.get("price")) || 0, qty = Number(f.get("qty")) || 0;
+    // Each shop sets its own price; the only rule is that it is below the normal price.
+    form.elements.price.setCustomValidity(price && price >= orig ? "ต้องต่ำกว่าราคาปกติ" : "");
+    if (!price) { $("#shopCalc").textContent = "กำหนดส่วนลดได้ตามสะดวก ขอแค่ต่ำกว่าราคาปกติ"; return; }
+    if (price >= orig) { $("#shopCalc").textContent = `ราคาขายต้องต่ำกว่าราคาปกติ ${baht(orig)}`; return; }
     const net = price * qty * (1 - COMMISSION);
-    $("#shopCalc").innerHTML = `ขายชิ้นละ <b>${baht(price)}</b> ถ้าขายหมด ${qty} ชิ้น ร้านได้ <b>${baht(net)}</b> หลังหักค่าคอม 15%`;
+    $("#shopCalc").innerHTML = `ขายกล่องละ <b>${baht(price)}</b> ถ้าขายหมด ${qty} กล่อง ร้านได้ <b>${baht(net)}</b> หลังหักค่าคอม 15%`;
   };
   form.addEventListener("input", shopCalc);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(form);
     if (f.get("from") >= f.get("to")) { toast("เวลาเริ่มต้องก่อนเวลาสิ้นสุด"); return; }
-    const orig = Number(f.get("orig")), disc = Number(f.get("disc"));
+    const orig = Number(f.get("orig")), price = Number(f.get("price"));
+    if (price >= orig) { toast("ราคาขายต้องต่ำกว่าราคาปกติ"); return; }
     const cat = f.get("cat");
     const l = {
       id: "m" + Date.now(), shop: f.get("shop").trim(), area: "ร้านของฉัน", cat,
       icon: CAT_ICON[cat], bg: "#e3f2e8",
-      title: f.get("title").trim(), desc: f.get("desc").trim() || "อบวันนี้",
-      orig, price: Math.round(orig * (1 - disc / 100)), qty: Number(f.get("qty")),
+      title: "Surprise Box", desc: "",
+      orig, price, qty: Number(f.get("qty")),
       initQty: Number(f.get("qty")), from: f.get("from"), to: f.get("to"), rating: null, isNew: true,
     };
     state.listings.unshift(l); state.mine.push(l.id); save();
-    form.elements.title.value = ""; form.elements.desc.value = "";
-    renderShop(); toast("ลงขายแล้ว แจ้งเตือนผู้ติดตามร้านแล้ว");
+    renderShop(); toast("ลงขาย Surprise Box แล้ว แจ้งเตือนผู้ติดตามร้านแล้ว");
   });
 
   function renderShop() {
@@ -237,7 +239,7 @@
     const mine = state.listings.filter(l => state.mine.includes(l.id));
     const box = $("#myListings");
     box.innerHTML = mine.length ? mine.map(l => `
-      <div class="mini"><span class="ih">${ic(l.icon)} <b>${esc(l.title)}</b> ${baht(l.price)}, เหลือ ${l.qty}/${l.initQty}</span>
+      <div class="mini"><span class="ih">${ic(l.icon)} <b>${esc(l.title)}</b> ${baht(l.price)}, เหลือ ${l.qty}/${l.initQty} กล่อง</span>
       <button data-del="${esc(l.id)}">ลบ</button></div>`).join("")
       : '<p class="muted">ยังไม่มีรายการ</p>';
     icons();
