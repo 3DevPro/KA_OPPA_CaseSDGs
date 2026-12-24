@@ -54,9 +54,11 @@ svg.lucide { width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width:
 
 /* HERO */
 .hero { padding: 5rem 0 6rem; overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
-.hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.15; letter-spacing: -.03em; }
-.hero h1 span { display: inline-block; white-space: nowrap; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 5vw, 4.7rem); line-height: 1.2; letter-spacing: -.03em; margin-bottom: .45em; }
+.hero h1 span { display: block; white-space: nowrap; }
+.hero .lead { font-size: 1.35rem; max-width: none; }
+.hero .lead span { display: inline-block; }
 .lead { font-size: 1.2rem; max-width: 30em; margin: 1.6rem 0 2.2rem; color: var(--ink-2); }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; }
 .hero-points { list-style: none; padding: 0; margin: 2.8rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; font-size: .92rem; color: var(--ink-2); }
@@ -73,10 +75,10 @@ svg.lucide { width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width:
 .ph-sig i:nth-child(1) { height: 5px; } .ph-sig i:nth-child(2) { height: 7px; } .ph-sig i:nth-child(3) { height: 9px; }
 .ph-loc { font-size: .75rem; color: var(--ink-2); margin: 0 4px; }
 .ph-h { font-size: 1.25rem; font-weight: 700; margin: 0 4px .7rem; letter-spacing: -.01em; }
-.ph-card { display: grid; grid-template-columns: 84px 1fr; gap: .7rem; padding: .55rem; border-radius: var(--r-md); background: var(--mist); margin-bottom: .55rem; }
-.ph-card img { width: 84px; height: 84px; object-fit: cover; border-radius: var(--r-sm); }
+.ph-card { display: grid; grid-template-columns: 76px 1fr; gap: .75rem; align-items: center; padding: .5rem; border-radius: var(--r-md); background: var(--mist); margin-bottom: .55rem; }
+.ph-card img { width: 76px; height: 76px; object-fit: cover; border-radius: var(--r-sm); }
 .ph-card p { margin: 0; line-height: 1.35; }
-.ph-shop { font-size: .68rem; color: var(--ink-2); }
+.ph-shop { font-size: .84rem; font-weight: 700; }
 .ph-title { font-size: .84rem; font-weight: 600; }
 .ph-card .ph-time { font-size: .68rem; color: var(--leaf); font-weight: 600; margin-top: 2px; }
 .ph-card .ph-price { font-size: 1rem; font-weight: 800; margin-top: 2px; }
@@ -265,6 +267,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
   .hero { padding: 3rem 0 4rem; }
   .hero-visual { height: 540px; }
   .phone { width: 260px; height: 540px; }
+  .ph-card:nth-of-type(5) { display: none; }
   .hero-photo { width: 70%; height: 460px; }
   .hero-visual .sticker { left: auto; right: 6px; top: 16px; width: 84px; height: 84px; }
   .kpis, .timeline { grid-template-columns: 1fr; }
