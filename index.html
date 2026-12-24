@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>เก็บตก KepTok | ขนมเหลือท้ายวัน ราคาลด</title>
+    <title>เก็บตก KepTok | อาหารเหลือท้ายวันรอบ มธ. รังสิต ผ่าน LINE</title>
     <meta
       name="description"
-      content="ร้านอาหาร เบเกอรี่ และคาเฟ่ขายอาหารและขนมเหลือท้ายวันในราคาลด จองและจ่ายออนไลน์ แล้วมารับที่ร้าน"
+      content="ร้านในและรอบ มธ. รังสิต ขายหรือบริจาคอาหารเหลือท้ายวันผ่าน LINE OA ลูกค้ารับเองหรือให้ไรเดอร์นักศึกษาส่ง ดูยอดและรายงานสาธารณะได้ที่นี่"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=11" />
+    <link rel="stylesheet" href="css/style.css?v=12" />
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   </head>
   <body>
@@ -35,11 +35,12 @@
         >
         <nav class="nav-links" id="navLinks">
           <a href="#problem">ปัญหา</a>
-          <a href="#solution">โซลูชั่น</a>
-          <a href="#how">ขั้นตอน</a>
+          <a href="#goals">เป้าหมาย</a>
+          <a href="#how">วิธีใช้</a>
           <a href="#dashboard">แดชบอร์ด</a>
+          <a href="#report">รายงาน</a>
           <a href="#sdg">SDGs</a>
-          <a href="admin.html">หลังบ้านร้าน</a>
+          <a href="https://line.me/R/ti/p/@279smimb" class="btn btn-ink btn-sm">เพิ่มเพื่อน LINE</a>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="เมนู">
           <i data-lucide="menu"></i>
@@ -57,16 +58,16 @@
               <span>ไม่ควรจบลงที่ถังขยะ</span>
             </h1>
             <p class="lead">
-              <span>จองอาหารและขนมเหลือท้ายวันจากร้านใกล้บ้าน</span>
-              <span>ในราคาที่ลดจากปกติ แล้วมารับก่อนร้านปิด</span>
+              <span>ร้านในและรอบ มธ. รังสิต ขายหรือบริจาคของเหลือท้ายวันผ่าน LINE</span>
+              <span>ลูกค้ารับเองที่ร้าน หรือให้ไรเดอร์นักศึกษาส่ง</span>
             </p>
+            <div class="hero-cta">
+              <a href="https://line.me/R/ti/p/@279smimb" class="btn btn-ink">เพิ่มเพื่อน @279smimb</a>
+              <a href="#dashboard" class="btn btn-line">ดูแดชบอร์ด</a>
+            </div>
           </div>
 
-          <div
-            class="hero-visual"
-            role="img"
-            aria-label="ตัวอย่างหน้าแอป: รายการอาหารและขนมลดราคาใกล้คุณ"
-          >
+          <div class="hero-visual">
             <img
               class="hero-photo"
               src="assets/img/bread-shop.jpg"
@@ -74,60 +75,13 @@
               width="960"
               height="640"
             />
-            <div class="phone">
-              <div class="ph-bar">
-                <span>18:42</span
-                ><span class="ph-sig"><i></i><i></i><i></i></span>
-              </div>
-              <p class="ph-loc"><i data-lucide="map-pin"></i> มธ. รังสิต</p>
-              <p class="ph-h">ใกล้คุณตอนนี้</p>
-              <div class="ph-card">
-                <img src="assets/img/khao-man-kai.jpg" alt="" /><em class="off"
-                  >ราคาลด</em
-                >
-                <div>
-                  <p class="ph-shop">ข้าวมันไก่ป้านวล</p>
-                  <p class="ph-time">รับ 15:30-16:30</p>
-                  <p class="ph-price">฿35 <s>฿70</s></p>
-                </div>
-              </div>
-              <div class="ph-card">
-                <img src="assets/img/khao-phat.jpg" alt="" /><em class="off"
-                  >ราคาลด</em
-                >
-                <div>
-                  <p class="ph-shop">ข้าวผัดลุงชัย</p>
-                  <p class="ph-time">รับ 16:30-17:30</p>
-                  <p class="ph-price">฿39 <s>฿80</s></p>
-                </div>
-              </div>
-              <div class="ph-card">
-                <img src="assets/img/croissant.jpg" alt="" /><em class="off"
-                  >ราคาลด</em
-                >
-                <div>
-                  <p class="ph-shop">บ้านอบอุ่น เบเกอรี่</p>
-                  <p class="ph-time">รับ 17:00-18:00</p>
-                  <p class="ph-price">฿49 <s>฿120</s></p>
-                </div>
-              </div>
-              <div class="ph-card">
-                <img src="assets/img/sourdough.jpg" alt="" /><em class="off"
-                  >ราคาลด</em
-                >
-                <div>
-                  <p class="ph-shop">Dough &amp; Co.</p>
-                  <p class="ph-time">รับ 19:00-20:00</p>
-                  <p class="ph-price">฿59 <s>฿140</s></p>
-                </div>
-              </div>
-              <div class="ph-nav">
-                <span class="on"><i data-lucide="compass"></i>ใกล้ฉัน</span
-                ><span><i data-lucide="heart"></i>ร้านโปรด</span
-                ><span><i data-lucide="ticket"></i>การจอง</span>
-              </div>
-            </div>
-            <span class="sticker sticker-slap">ถูกกว่า<br /><b>ปกติ</b></span>
+            <img
+              class="hero-line"
+              src="assets/img/line-oa.webp"
+              alt="แชท LINE ของ KepTok แสดงกล่องข้าวมันไก่ราคา 35 บาท จากราคาปกติ 70 บาท พร้อมปุ่มจองเลย"
+              width="640"
+              height="1227"
+            />
           </div>
         </div>
       </section>
@@ -148,6 +102,12 @@
                   <p>สัดส่วนเศษอาหารในขยะ เทศบาลเมืองท่าโขลง ปี 2565</p>
                 </li>
               </ul>
+              <p class="src">
+                ที่มา: สำนักงานบริหารทรัพย์สินและกีฬา มธ. (<a
+                  href="https://psm.tu.ac.th/thammasat_zerowaste/"
+                  >Project Zero Waste</a
+                >) และสำนักงานสิ่งแวดล้อมและควบคุมมลพิษที่ 6
+              </p>
             </div>
             <figure class="photo">
               <img
@@ -162,57 +122,69 @@
         </div>
       </section>
 
+      <!-- GOALS: figures match the pilot KPIs in the pitch deck -->
+      <section id="goals" class="sec">
+        <div class="wrap">
+          <h2>นำร่อง 12 สัปดาห์ เพื่อพิสูจน์ว่าของเหลือไปต่อได้</h2>
+          <p class="sub">
+            เริ่มจากร้านอาหาร คาเฟ่ และเบเกอรี่ในและรอบ มธ. รังสิต
+            ถ้าถึงเป้านี้ทีมจะพิจารณาขยายต่อ
+          </p>
+          <dl class="goals">
+            <div><dt>ร้านที่ขายจริง</dt><dd>8 ร้านขึ้นไป</dd></div>
+            <div><dt>ออเดอร์ตลอดช่วงนำร่อง</dt><dd>720 ออเดอร์</dd></div>
+            <div><dt>ออเดอร์ที่ขายหมด</dt><dd>70% ขึ้นไป</dd></div>
+            <div><dt>ร้านที่อยู่ต่อ</dt><dd>80% ขึ้นไป</dd></div>
+          </dl>
+        </div>
+      </section>
+
       <!-- SOLUTION -->
-      <section id="solution" class="sec">
+      <section id="solution" class="sec sec-tight">
         <div class="wrap sol-grid">
           <div class="sol-head">
             <h2>
-              <span class="nw">ร้านเล็กเจอ 3 ปัญหา</span>
-              <span class="nw">เก็บตกแก้ในแอปเดียว</span>
+              <span class="nw">ร้านเลือกได้ว่า</span>
+              <span class="nw">ของเหลือจะไปทางไหน</span>
             </h2>
-            <p class="sub">สมัครฟรี คิด 15% เมื่อขายได้</p>
+            <p class="sub">ทำทุกอย่างในแชท LINE ไม่ต้องโหลดแอปเพิ่ม</p>
           </div>
           <ul class="sol">
             <li>
-              <i data-lucide="store"></i>
-              <p class="sol-was">
-                <i data-lucide="circle-x"></i>ไม่มีช่องทางขาย GP แอปเดลิเวอรี่
-                30%
-              </p>
-              <h3>ขายอาหารและขนมเหลือท้ายวัน</h3>
+              <i data-lucide="eye-off"></i>
+              <h3>ขายโดยเปิดหรือปิดชื่อร้าน</h3>
               <p>
-                ร้านจัดของที่เหลือจริงใส่กล่อง และกำหนดส่วนลดเองได้ตามสะดวก
-                ขอแค่ลดจากราคาปกติ ลูกค้าเลือกชิ้นไม่ได้
-                จึงไม่มีใครรอซื้อเมนูโปรดตอนลดราคา และของที่ขายช้าก็ไม่ค้าง
+                ร้านตั้งราคาเองต่ำกว่าราคาปกติ ถ้าปิดชื่อ
+                ลูกค้าจะเห็นแค่ย่านของร้าน คนที่มารับเองจะเห็นชื่อหลังจอง
               </p>
             </li>
             <li>
-              <i data-lucide="chart-column"></i>
-              <p class="sol-was">
-                <i data-lucide="circle-x"></i>ไม่มีระบบสต็อก
+              <i data-lucide="hand-heart"></i>
+              <h3>บริจาคถ้าไม่อยากขาย</h3>
+              <p>
+                เลือกจำนวนกล่องและจุดรับ ปิดรับ 21:00 เพื่อให้อาหารถึงผู้รับทันกิน
               </p>
-              <h3>สต็อกและรายงานของเหลือ</h3>
-              <p>รู้ว่าเหลืออะไรทุกวัน และควรอบน้อยลงเท่าไหร่</p>
             </li>
             <li>
-              <i data-lucide="bell-ring"></i>
-              <p class="sol-was">
-                <i data-lucide="circle-x"></i>ไม่มีงบการตลาด
+              <i data-lucide="bike"></i>
+              <h3>ไรเดอร์นักศึกษาช่วยส่ง</h3>
+              <p>
+                นักศึกษาและเยาวชนที่มีใบขับขี่รับงานในแชท
+                ได้รายได้เสริมจากค่าส่งทุกงาน
               </p>
-              <h3>หน้าร้านออนไลน์และแจ้งเตือน</h3>
-              <p>ลูกค้าที่ติดตามร้านได้แจ้งเตือนทาง LINE ทุกครั้งที่ลงของ</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- HOW: two separate flows -->
+      <!-- HOW: one flow per role -->
       <section id="how" class="sec sec-blue">
         <div class="wrap">
-          <h2>Flow การใช้งาน</h2>
+          <h2>วิธีใช้ใน LINE</h2>
+          <p class="sub">บัญชีเดียวใช้ได้สามบทบาท สลับได้จากเมนูในแชท</p>
           <div class="flow-group">
             <h3 class="flow-h flow-shop">
-              <i data-lucide="store"></i>Flow ของร้านค้า
+              <i data-lucide="store"></i>ร้านค้า
             </h3>
             <ol class="flow">
               <li>
@@ -236,8 +208,8 @@
                   </div>
                 </div>
 
-                <h3>ตั้งราคาเอง ลงขาย</h3>
-                <p>ลดตามสะดวกจากราคาปกติ</p>
+                <h3>ตั้งราคา หรือบริจาค</h3>
+                <p>ถ้าขาย เลือกเปิดหรือปิดชื่อร้านได้</p>
               </li>
               <li>
                 <div class="f-vis">
@@ -248,7 +220,7 @@
                 </div>
                 <p class="f-meta"><time>19:30</time></p>
                 <h3>ตรวจรหัส ส่งกล่อง</h3>
-                <p>ลูกค้าแสดงรหัสที่หน้าร้าน</p>
+                <p>พิมพ์รหัสของลูกค้าในแชทเพื่อตรวจ</p>
               </li>
               <li>
                 <div class="f-vis">
@@ -259,57 +231,34 @@
                 </div>
                 <p class="f-meta"><time>21:00</time></p>
                 <h3>เงินเข้าร้าน</h3>
-                <p>ดูยอดขายและของเหลือได้ในหลังบ้าน</p>
+                <p>กด "ยอดวันนี้" เพื่อดูยอดขายและบริจาค</p>
               </li>
             </ol>
           </div>
           <div class="flow-group">
             <h3 class="flow-h flow-buyer">
-              <i data-lucide="user-round"></i>Flow ของลูกค้า
+              <i data-lucide="user-round"></i>ลูกค้า
             </h3>
             <ol class="flow">
               <li>
                 <div class="f-vis">
                   <div class="fv-near">
                     <p><i data-lucide="map-pin"></i>ใกล้ฉัน</p>
-                    <span>แป้งนุ่ม<em>ราคาลด</em></span
-                    ><span>Kanom Pang House<em>ราคาลด</em></span>
+                    <span>ข้าวมันไก่ป้านวล<em>ราคาลด</em></span
+                    ><span>ร้านใน มธ.<em>ราคาลด</em></span>
                   </div>
                 </div>
                 <p class="f-meta"><time>17:00</time></p>
                 <h3>เลือกร้านใกล้ฉัน</h3>
-                <p>ผ่านเว็บหรือ LINE</p>
+                <p>เลือกย่านหรือส่งตำแหน่งใน LINE</p>
               </li>
               <li>
                 <div class="f-vis">
-                  <div class="fv-pay">
-                    <div class="fv-qr">
-                      <i></i><i></i><i></i><i class="w"></i><i class="w"></i
-                      ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                      ><i class="w"></i><i></i><i class="w"></i><i></i><i></i
-                      ><i></i><i></i><i></i><i></i><i class="w"></i><i></i
-                      ><i class="w"></i><i></i><i></i><i></i><i class="w"></i
-                      ><i class="w"></i><i class="w"></i><i class="w"></i><i></i
-                      ><i class="w"></i><i class="w"></i><i></i><i></i><i></i
-                      ><i class="w"></i><i></i><i class="w"></i><i></i
-                      ><i class="w"></i><i class="w"></i><i class="w"></i
-                      ><i class="w"></i><i></i><i class="w"></i><i></i><i></i
-                      ><i class="w"></i><i></i><i class="w"></i><i class="w"></i
-                      ><i class="w"></i><i></i><i></i><i></i><i></i
-                      ><i class="w"></i><i class="w"></i><i></i><i class="w"></i
-                      ><i class="w"></i><i></i><i></i><i></i><i></i><i></i
-                      ><i class="w"></i><i></i><i></i><i></i><i></i><i></i
-                      ><i></i><i></i><i class="w"></i><i></i><i class="w"></i
-                      ><i class="w"></i><i></i>
-                    </div>
-                    <span class="fv-ok"
-                      ><i data-lucide="check"></i>จ่ายแล้ว</span
-                    >
-                  </div>
+                  <div class="fv-choice"><b>รับหน้าร้าน ฿49</b><b>ให้ไรเดอร์ส่ง ฿69</b></div>
                 </div>
 
-                <h3>จองและจ่ายล่วงหน้า</h3>
-                <p>เห็นราคาปกติเทียบกับราคาที่ลดแล้ว</p>
+                <h3>เลือกรับเองหรือให้ส่ง</h3>
+                <p>เห็นยอดรวมค่าส่งก่อนยืนยัน</p>
               </li>
               <li>
                 <div class="f-vis">
@@ -327,35 +276,86 @@
                   </div>
                 </div>
                 <p class="f-meta"><time>19:30</time></p>
-                <h3>มารับที่ร้าน</h3>
-                <p>แสดงรหัส แล้วลุ้นว่าในกล่องมีอะไร</p>
+                <h3>รับของ</h3>
+                <p>บอกรหัสกับร้านหรือไรเดอร์</p>
+              </li>
+            </ol>
+          </div>
+          <div class="flow-group">
+            <h3 class="flow-h flow-rider">
+              <i data-lucide="bike"></i>ไรเดอร์นักศึกษา
+            </h3>
+            <ol class="flow">
+              <li>
+                <div class="f-vis">
+                  <div class="fv-pick"><i data-lucide="id-card"></i></div>
+                </div>
+                <h3>ยืนยันใบขับขี่</h3>
+                <p>ใช้งานจริงทีมจะตรวจก่อนรับงาน</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-choice"><small>ใน มธ. ไปเชียงราก</small><b>รับงานนี้</b></div>
+                </div>
+                <h3>รับงาน</h3>
+                <p>ลูกค้าได้แจ้งเตือนทันที</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-code"><span>รหัสจากลูกค้า</span><b>BK7Q</b></div>
+                </div>
+                <h3>ส่งของ กรอกรหัส</h3>
+                <p>รหัสถูกต้องถึงจะปิดงาน</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-money"><b>+ ฿15</b><span>ตัวเลขตัวอย่าง</span></div>
+                </div>
+                <h3>ได้รายได้เสริม</h3>
+                <p>ดูยอดวันนี้และยอดรวมในแชท</p>
               </li>
             </ol>
           </div>
         </div>
       </section>
 
-      <!-- DASHBOARD: public, platform-wide. Numbers are simulated by js/dashboard.js -->
+      <!-- DASHBOARD: live totals come from the LINE bot (/api/stats); the rest is simulated by js/dashboard.js -->
       <section id="dashboard" class="sec">
         <div class="wrap">
           <h2>แดชบอร์ดสาธารณะ</h2>
-          <p class="sub">
-            ทุกคนดูได้ว่าร้านในและรอบ มธ. ขายของเหลือไปได้เท่าไหร่
-            <span class="sim-tag">ข้อมูลจำลองสำหรับเดโม</span>
-          </p>
+          <p class="sub">ใครก็ดูได้ว่าอาหารเหลือในและรอบ มธ. ไปต่อได้เท่าไหร่</p>
 
-          <h3 class="dash-h">ยอดขายวันนี้ <small id="dashToday"></small></h3>
+          <div class="live" id="live">
+            <div class="live-head">
+              <h3>วันนี้บน LINE OA</h3>
+              <p class="small" id="liveNote" role="status">กำลังโหลดยอดล่าสุด</p>
+            </div>
+            <dl class="live-nums" id="liveNums"></dl>
+          </div>
+
+          <h3 class="dash-h">
+            ภาพตัวอย่างเมื่อเปิดขายจริง <small id="dashToday"></small>
+            <span class="sim-tag">ข้อมูลจำลอง</span>
+          </h3>
           <dl class="kpis-pub" id="dashKpis"></dl>
 
           <div class="dash-card">
             <div class="dash-card-head">
               <div>
                 <h3>อาหารที่ไม่ถูกทิ้งรายวัน</h3>
-                <p class="small muted">กิโลกรัม แยกตามพื้นที่ร้าน</p>
+                <p class="small muted">
+                  กิโลกรัม <span class="sim-tag">ข้อมูลจำลอง</span>
+                </p>
               </div>
-              <div class="seg" role="group" aria-label="ช่วงเวลา">
-                <button type="button" data-days="7">7 วัน</button>
-                <button type="button" data-days="30" class="on">30 วัน</button>
+              <div class="seg-row">
+                <div class="seg" role="group" aria-label="แยกตาม">
+                  <button type="button" data-split="way" class="on">ขายกับบริจาค</button>
+                  <button type="button" data-split="area">พื้นที่</button>
+                </div>
+                <div class="seg" role="group" aria-label="ช่วงเวลา">
+                  <button type="button" data-days="7">7 วัน</button>
+                  <button type="button" data-days="30" class="on">30 วัน</button>
+                </div>
               </div>
             </div>
             <ul class="dash-legend" id="dashLegend"></ul>
@@ -367,23 +367,29 @@
             </details>
           </div>
 
-          <div class="dash-card report">
+          <div class="dash-card report" id="report">
             <div class="dash-card-head">
               <div>
                 <h3>รายงานสาธารณะ 30 วันล่าสุด</h3>
-                <p class="small muted" id="repRange"></p>
+                <p class="small muted">
+                  <span id="repRange"></span>
+                  <span class="sim-tag">ข้อมูลจำลอง</span>
+                </p>
               </div>
+              <button type="button" class="btn btn-line btn-sm" id="repCsv">
+                <i data-lucide="download"></i>ดาวน์โหลด CSV
+              </button>
             </div>
             <dl class="rep-sum" id="repSum"></dl>
+            <div class="splits" id="splits"></div>
             <table class="rep-tbl" id="repTbl"></table>
             <p class="small muted rep-note">
               คิดน้ำหนักเฉลี่ยกล่องละ 0.6 กก. รายได้ร้านหลังหักค่าคอม 15%
+              ไรเดอร์ได้ 15 บาทจากค่าส่ง 20 บาท (ตัวเลขตัวอย่าง)
               ส่วนที่ผู้ซื้อประหยัดคือราคาปกติลบราคาที่จ่าย
               ตัวเลขทั้งหมดเป็นข้อมูลจำลอง
             </p>
           </div>
-
-          <a href="admin.html" class="btn btn-line">ดูหลังบ้านร้านแบบเต็ม</a>
         </div>
       </section>
 
@@ -399,7 +405,7 @@
                 <h3>งานที่มีคุณค่าและการเติบโตทางเศรษฐกิจ</h3>
                 <p class="sdg-t">เป้าหมาย 8.3 สนับสนุนวิสาหกิจขนาดเล็ก</p>
                 <p class="sdg-sol">
-                  <b>โซลูชั่นเรา</b>ช่องทางขายขนมเหลือที่ร้านตั้งราคาเองได้
+                  <b>โซลูชั่นเรา</b>ร้านตั้งราคาเองได้ และไรเดอร์นักศึกษามีรายได้เสริม
                 </p>
                 <p>
                   ร้านเล็กมีรายได้จากของที่เคยเป็นต้นทุนจม สมัครฟรี
@@ -413,8 +419,7 @@
                 <h3>เมืองและชุมชนที่ยั่งยืน</h3>
                 <p class="sdg-t">เป้าหมาย 11.6 ลดผลกระทบจากขยะของเมือง</p>
                 <p class="sdg-sol">
-                  <b>โซลูชันเรา</b>จองผ่านเว็บหรือ LINE
-                  แล้วเดินไปรับที่ร้านในย่าน
+                  <b>โซลูชั่นเรา</b>จองใน LINE แล้วรับที่ร้านในย่าน หรือร้านส่งต่อให้จุดรับบริจาค
                 </p>
                 <p>
                   คนในชุมชนเข้าถึงขนมดีในราคาต่ำกว่าปกติ
@@ -430,12 +435,10 @@
                   เป้าหมาย 12.3 ลดขยะอาหารลงครึ่งหนึ่งภายในปี 2573
                 </p>
                 <p class="sdg-sol">
-                  <b>โซลูชั่นเรา</b>ขายอาหารและขนมเหลือท้ายวัน และรายงานของเหลือ
-                  7 วัน
+                  <b>โซลูชั่นเรา</b>ขายหรือบริจาคของเหลือท้ายวัน และเปิดรายงานให้ทุกคนดู
                 </p>
                 <p>
-                  ขนมเหลือถูกขายก่อนร้านปิดแทนการทิ้ง
-                  และร้านวางแผนอบให้พอดีขึ้นตั้งแต่ต้นทาง
+                  ของเหลือถูกขายหรือบริจาคก่อนร้านปิดแทนการทิ้ง
                 </p>
               </div>
             </li>
@@ -445,7 +448,7 @@
                 <h3>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</h3>
                 <p class="sdg-t">ลดก๊าซเรือนกระจกจากอาหารที่ถูกฝังกลบ</p>
                 <p class="sdg-sol">
-                  <b>โซลูชันเรา</b>แสดง CO₂e ที่ลดได้ให้ร้านและลูกค้าเห็น
+                  <b>โซลูชั่นเรา</b>นับน้ำหนักอาหารที่ไม่ถูกทิ้งทุกวัน
                 </p>
                 <p>
                   อาหารที่ถูกกินไม่ต้องไปย่อยสลายในหลุมฝังกลบ
@@ -462,7 +465,7 @@
               <h3>เศรษฐกิจ</h3>
               <ul>
                 <li>ร้านมีรายได้เพิ่มจากขนมที่เคยต้องทิ้ง</li>
-                <li>ลดต้นทุนจม และวางแผนการอบได้แม่นขึ้น</li>
+                <li>นักศึกษาที่มีใบขับขี่มีรายได้เสริมจากการส่ง</li>
                 <li>ลูกค้าประหยัดกว่าซื้อราคาปกติ</li>
               </ul>
               <p class="p-tags"><span style="--c: #a21942">SDG 8</span></p>
@@ -472,7 +475,7 @@
               <h3>สังคม</h3>
               <ul>
                 <li>คนในย่านเข้าถึงขนมคุณภาพดีได้ง่ายขึ้น</li>
-                <li>ลูกค้าใหม่ได้รู้จักร้านเล็กใกล้บ้าน</li>
+                <li>ร้านส่งต่ออาหารให้ผู้รับบริจาคในพื้นที่ได้</li>
                 <li>เรื่องขยะอาหารกลายเป็นเรื่องใกล้ตัว</li>
               </ul>
               <p class="p-tags"><span style="--c: #fd9d24">SDG 11</span></p>
@@ -596,8 +599,8 @@
       </div>
     </footer>
 
-    <script src="js/seed.js?v=11"></script>
-    <script src="js/dashboard.js?v=11"></script>
-    <script src="js/app.js?v=11"></script>
+    <script src="js/seed.js?v=12"></script>
+    <script src="js/dashboard.js?v=12"></script>
+    <script src="js/app.js?v=12"></script>
   </body>
 </html>

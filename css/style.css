@@ -437,3 +437,45 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
   .rep-tbl th:last-child, .rep-tbl td.share { display: none; }
   .kpis-pub, .rep-sum { grid-template-columns: 1fr; }
 }
+
+/* LINE OA landing: real chat picture in the hero, pilot goals, live totals, share bars */
+.hero-line { position: absolute; left: 0; top: 0; width: auto; height: 600px; filter: drop-shadow(0 26px 34px rgba(12, 21, 64, .35)); }
+.local-stats + .src { margin: 1.2rem 0 0; color: #b9c0de; }
+.local-stats + .src a { color: inherit; }
+.nav-links a.btn { white-space: nowrap; }
+.goals { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 2px solid var(--ink); }
+.goals div { padding: 1.4rem 1.2rem 0 0; }
+.goals dt { color: var(--ink-2); }
+.goals dd { margin: .2rem 0 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.sec-tight { padding-top: 0; }
+.sol li > h3 { align-self: end; }
+.flow-rider { background: var(--leaf); color: #fff; }
+.flow-rider + .flow .f-vis { background: #dcefe4; }
+.fv-choice { display: grid; gap: .5rem; width: 100%; max-width: 190px; text-align: center; }
+.fv-choice b { background: var(--ink); color: #fff; border-radius: var(--r-sm); padding: .45rem .6rem; font-size: .95rem; }
+.fv-choice b + b { background: var(--leaf); }
+.live { background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: 1.8rem 2rem; margin-bottom: 3rem; }
+.live-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1.5rem; }
+.live-head h3 { font-size: 1.35rem; }
+.live-head p { margin: 0; color: #c9cfe8; }
+.live-nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 0; }
+.live-nums:not(:empty) { margin-top: 1.2rem; }
+.live-nums dt { font-size: .9rem; color: #c9cfe8; }
+.live-nums dd { margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; color: var(--yellow); }
+.seg-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.report .rep-sum { grid-template-columns: repeat(3, 1fr); }
+.splits { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin: 0 0 1.6rem; }
+.split h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.split-names { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font-weight: 600; }
+.split-names.small { font-weight: 400; }
+.split-bar { display: flex; gap: 2px; height: 14px; margin: .3rem 0; }
+.split-bar i { background: var(--ink); border-radius: 4px 0 0 4px; }
+.split-bar i + i { background: #9aa8e0; border-radius: 0 4px 4px 0; }
+#report { scroll-margin-top: 90px; }
+@media (max-width: 1040px) { .goals, .live-nums { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .hero h1 span { white-space: normal; }
+  .hero-line { height: 540px; }
+  .splits { grid-template-columns: 1fr; }
+  .report .rep-sum { grid-template-columns: 1fr 1fr; }
+}
