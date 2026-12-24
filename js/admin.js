@@ -1,29 +1,39 @@
-/* KepTok shop back office. Keeps the marketplace state (keptok_v9) in localStorage,
-   and keeps the shop's own stock in keptok_admin_v3. No backend.
+/* KepTok shop back office. Keeps the marketplace state (keptok_v10) in localStorage,
+   and keeps the shop's own stock in keptok_admin_v4. No backend.
    Leftovers go on sale as mixed boxes: a box listing has `pack` pieces per box and
    `alloc` = {productId: pieces taken from that product's stock} for all its boxes. */
 (() => {
   "use strict";
 
-  const STORE_KEY = "keptok_v9";
-  const ADMIN_KEY = "keptok_admin_v3";
+  const STORE_KEY = "keptok_v10";
+  const ADMIN_KEY = "keptok_admin_v4";
   const SHOP = "บ้านอบอุ่น เบเกอรี่", AREA = "ใน มธ.";
   const COMMISSION = 0.15;
   const KG_PER_PIECE = 0.12; // assumption: average weight of one bakery item
 
   const PRODUCTS = [
-    { id: "p1", name: "ครัวซองต์เนยสด", cat: "bakery", img: "croissant", icon: "croissant", price: 35, baked: 40, soldStore: 26, avgBaked: 40, avgLeft: 11 },
-    { id: "p2", name: "ซาวร์โดว์", cat: "bakery", img: "sourdough", icon: "wheat", price: 80, baked: 12, soldStore: 8, avgBaked: 12, avgLeft: 2 },
-    { id: "p3", name: "เดนิชผลไม้", cat: "bakery", img: "pastries", icon: "cake-slice", price: 35, baked: 24, soldStore: 15, avgBaked: 24, avgLeft: 7 },
-    { id: "p4", name: "เค้กชิ้น", cat: "cafe", img: "cakes", icon: "cake", price: 45, baked: 16, soldStore: 12, avgBaked: 16, avgLeft: 2 },
-    { id: "p5", name: "โดนัทเคลือบน้ำตาล", cat: "bakery", img: "donuts", icon: "donut", price: 15, baked: 36, soldStore: 24, avgBaked: 36, avgLeft: 9 },
-    { id: "p6", name: "ครัวซองต์แซนด์วิช", cat: "cafe", img: "croissant-sandwich", icon: "sandwich", price: 45, baked: 15, soldStore: 11, avgBaked: 15, avgLeft: 3 },
+    { id: "p1", name: "ครัวซองต์เนยสด", cat: "bakery", img: "croissant", icon: "croissant", price: 35, baked: 40, soldStore: 16, listed: 12, donated: 8, avgBaked: 40, avgLeft: 11 },
+    { id: "p2", name: "ซาวร์โดว์", cat: "bakery", img: "sourdough", icon: "wheat", price: 80, baked: 12, soldStore: 5, listed: 3, donated: 2, avgBaked: 12, avgLeft: 2 },
+    { id: "p3", name: "เดนิชผลไม้", cat: "bakery", img: "pastries", icon: "cake-slice", price: 35, baked: 24, soldStore: 9, listed: 8, donated: 5, avgBaked: 24, avgLeft: 7 },
+    { id: "p4", name: "เค้กชิ้น", cat: "cafe", img: "cakes", icon: "cake", price: 45, baked: 16, soldStore: 7, listed: 4, donated: 3, avgBaked: 16, avgLeft: 2 },
+    { id: "p5", name: "โดนัทเคลือบน้ำตาล", cat: "bakery", img: "donuts", icon: "donut", price: 15, baked: 36, soldStore: 14, listed: 11, donated: 8, avgBaked: 36, avgLeft: 9 },
+    { id: "p6", name: "ครัวซองต์แซนด์วิช", cat: "cafe", img: "croissant-sandwich", icon: "sandwich", price: 45, baked: 12, soldStore: 5, listed: 4, donated: 2, avgBaked: 12, avgLeft: 3 },
   ];
-  // Walk-in pickups so the queue is not empty on first visit. Kept out of the shared state.
+  // Today's first KepTok box (all 14 sold) and its orders, so the overview starts with real numbers:
+  // 140 pieces baked = 56 sold in store, 42 through KepTok, 28 to a foundation, 14 not yet handled.
+  const SAMPLE_BOX = {
+    id: "a0", shop: SHOP, area: AREA, cat: "bakery", icon: "gift", img: "croissant", title: "ขนมเหลือท้ายวัน", desc: "",
+    orig: 100, price: 49, qty: 0, initQty: 14, pack: 3, alloc: { p1: 12, p2: 3, p3: 8, p4: 4, p5: 11, p6: 4 }, from: "17:00", to: "18:00",
+  };
   const SAMPLE_ORDERS = [
-    { id: "x1", code: "BK7Q", title: "ขนมเหลือท้ายวัน", n: 1, total: 49, from: "19:30", to: "20:30", picked: false, who: "คุณมายด์", method: "promptpay" },
-    { id: "x2", code: "HT4M", title: "ขนมเหลือท้ายวัน", n: 2, total: 98, from: "19:30", to: "20:30", picked: false, who: "คุณต้น", method: "card" },
-    { id: "x3", code: "RW9P", title: "ขนมเหลือท้ายวัน", n: 1, total: 49, from: "19:30", to: "20:30", picked: true, who: "คุณแพร", method: "promptpay" },
+    { id: "x1", code: "BK7Q", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 2, total: 98, from: "17:00", to: "18:00", picked: true, method: "promptpay" },
+    { id: "x2", code: "HT4M", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 1, total: 49, from: "17:00", to: "18:00", picked: true, method: "card" },
+    { id: "x3", code: "RW9P", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 3, total: 147, from: "17:00", to: "18:00", picked: true, method: "promptpay" },
+    { id: "x4", code: "MN2K", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 2, total: 98, from: "17:00", to: "18:00", picked: true, method: "promptpay" },
+    { id: "x5", code: "PL8D", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 1, total: 49, from: "17:00", to: "18:00", picked: true, method: "card" },
+    { id: "x6", code: "TC5V", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 2, total: 98, from: "17:00", to: "18:00", picked: false, method: "promptpay" },
+    { id: "x7", code: "GY3H", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 1, total: 49, from: "17:00", to: "18:00", picked: false, method: "promptpay" },
+    { id: "x8", code: "WQ6Z", listingId: "a0", title: "ขนมเหลือท้ายวัน", n: 2, total: 98, from: "17:00", to: "18:00", picked: false, method: "card" },
   ];
   // Previous 6 days, in pieces. Today is computed live.
   const HISTORY = [
@@ -38,10 +48,10 @@
 
   // ---------- state ----------
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-  let shared = read(STORE_KEY) || { listings: window.KEPTOK_SEED.map(x => ({ ...x })), orders: [], mine: [] };
+  let shared = read(STORE_KEY) || { listings: [{ ...SAMPLE_BOX, alloc: { ...SAMPLE_BOX.alloc } }, ...window.KEPTOK_SEED.map(x => ({ ...x }))], orders: SAMPLE_ORDERS.map(o => ({ ...o })), mine: [] };
   let admin = read(ADMIN_KEY) || freshAdmin();
   function freshAdmin() {
-    return { products: PRODUCTS.map(p => ({ ...p, listed: 0, donated: 0, wasted: 0 })), samples: SAMPLE_ORDERS.map(o => ({ ...o })), closed: false };
+    return { products: PRODUCTS.map(p => ({ listed: 0, donated: 0, wasted: 0, ...p })), samples: [], closed: false };
   }
   const save = () => {
     localStorage.setItem(STORE_KEY, JSON.stringify(shared));
@@ -432,7 +442,9 @@
   $("#addProdBtn").addEventListener("click", openAddProduct);
   $("#resetBtn").addEventListener("click", () => {
     admin = freshAdmin();
-    shared.listings = shared.listings.filter(l => !isBox(l));
+    const boxIds = new Set(shared.listings.filter(isBox).map(l => l.id));
+    shared.listings = [{ ...SAMPLE_BOX, alloc: { ...SAMPLE_BOX.alloc } }, ...shared.listings.filter(l => !isBox(l))];
+    shared.orders = [...shared.orders.filter(o => !boxIds.has(o.listingId)), ...SAMPLE_ORDERS.map(o => ({ ...o }))];
     save(); render(); toast("รีเซ็ตสต็อกเดโมแล้ว");
   });
 
