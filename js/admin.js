@@ -1,13 +1,13 @@
-/* KepTok shop back office. Shares the marketplace state (keptok_v5) with index.html,
+/* KepTok shop back office. Shares the marketplace state (keptok_v8) with index.html,
    and keeps the shop's own stock in keptok_admin_v2. No backend.
-   Leftovers go on sale as Surprise Boxes: a box listing has `pack` pieces per box and
+   Leftovers go on sale as mixed boxes: a box listing has `pack` pieces per box and
    `alloc` = {productId: pieces taken from that product's stock} for all its boxes. */
 (() => {
   "use strict";
 
-  const STORE_KEY = "keptok_v5";
+  const STORE_KEY = "keptok_v8";
   const ADMIN_KEY = "keptok_admin_v2";
-  const SHOP = "บ้านอบอุ่น เบเกอรี่", AREA = "อารีย์";
+  const SHOP = "บ้านอบอุ่น เบเกอรี่", AREA = "ใน มธ.";
   const COMMISSION = 0.15;
   const KG_PER_PIECE = 0.12; // assumption: average weight of one bakery item
 
@@ -21,9 +21,9 @@
   ];
   // Walk-in pickups so the queue is not empty on first visit. Kept out of the shared state.
   const SAMPLE_ORDERS = [
-    { id: "x1", code: "BK7Q", title: "Surprise Box", n: 1, total: 99, from: "19:30", to: "20:30", picked: false, who: "คุณมายด์", method: "promptpay" },
-    { id: "x2", code: "HT4M", title: "Surprise Box", n: 2, total: 198, from: "19:30", to: "20:30", picked: false, who: "คุณต้น", method: "card" },
-    { id: "x3", code: "RW9P", title: "Surprise Box", n: 1, total: 99, from: "19:30", to: "20:30", picked: true, who: "คุณแพร", method: "promptpay" },
+    { id: "x1", code: "BK7Q", title: "ขนมเหลือท้ายวัน", n: 1, total: 99, from: "19:30", to: "20:30", picked: false, who: "คุณมายด์", method: "promptpay" },
+    { id: "x2", code: "HT4M", title: "ขนมเหลือท้ายวัน", n: 2, total: 198, from: "19:30", to: "20:30", picked: false, who: "คุณต้น", method: "card" },
+    { id: "x3", code: "RW9P", title: "ขนมเหลือท้ายวัน", n: 1, total: 99, from: "19:30", to: "20:30", picked: true, who: "คุณแพร", method: "promptpay" },
   ];
   // Previous 6 days, in pieces. Today is computed live.
   const HISTORY = [
@@ -197,7 +197,7 @@
         <td>${esc(l.from)}-${esc(l.to)}</td>
         <td><label class="switch"><input type="checkbox" data-pause="${esc(l.id)}" ${l.paused ? "" : "checked"}><span></span>${l.paused ? "พัก" : l.qty ? "เปิดขาย" : "ขายหมด"}</label></td>
         <td><button class="linkish danger" data-del="${esc(l.id)}">ลบ</button></td>
-      </tr>`).join("") : `<tr><td colspan="7" class="muted">ยังไม่มีรายการ กด "จัด Surprise Box" เพื่อเริ่ม</td></tr>`;
+      </tr>`).join("") : `<tr><td colspan="7" class="muted">ยังไม่มีรายการ กด "จัดกล่องของเหลือ" เพื่อเริ่ม</td></tr>`;
   }
 
   function renderOrders() {
@@ -257,12 +257,12 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-  // pack leftovers into Surprise Boxes. Each box mixes whatever is left, so it is not tied to one product.
+  // pack leftovers into mixed boxes. Each box mixes whatever is left, so it is not tied to one product.
   function openList() {
     const pieces = totalLeft();
     if (pieces < 1) { toast("ไม่มีของเหลือให้ลงขาย"); return; }
     openModal(`
-      <h3>จัด Surprise Box</h3>
+      <h3>จัดกล่องของเหลือ</h3>
       <p class="muted small">ระบบหยิบของจากสต็อกที่เหลือ เริ่มจากอย่างที่เหลือมากสุด ลูกค้าเห็นแค่ชื่อร้านและราคา</p>
       <form class="form plain" id="lf">
         <div class="row">
@@ -302,13 +302,13 @@
       if (price < 1 || price >= value) { toast("ราคาขายต้องต่ำกว่าราคาปกติ"); return; }
       const l = {
         id: "a" + Date.now(), shop: SHOP, area: AREA, cat: main.cat, icon: "gift", img: main.img,
-        title: "Surprise Box", desc: "",
+        title: main.cat === "food" ? "อาหารเหลือท้ายวัน" : "ขนมเหลือท้ายวัน", desc: "",
         orig: value, price, qty, initQty: qty, pack, alloc: {},
         from: f.from.value, to: f.to.value, isNew: true,
       };
       take(l, qty * pack);
       shared.listings.unshift(l);
-      save(); closeModal(); render(); toast(`ลง Surprise Box ${qty} กล่องแล้ว`);
+      save(); closeModal(); render(); toast(`ลงขาย ${qty} กล่องแล้ว`);
     });
   }
 
@@ -320,7 +320,7 @@
         <div class="row">
           <label>ราคาต่อชิ้น<input name="price" type="number" min="5" value="45" required></label>
           <label>อบวันนี้<input name="baked" type="number" min="0" value="20" required></label>
-          <label>ประเภท<select name="cat"><option value="bakery">เบเกอรี่</option><option value="cafe">คาเฟ่</option><option value="dessert">ของหวาน</option></select></label>
+          <label>ประเภท<select name="cat"><option value="food">อาหาร</option><option value="bakery">เบเกอรี่</option><option value="cafe">คาเฟ่</option><option value="dessert">ของหวาน</option></select></label>
         </div>
         <button class="btn btn-ink" type="submit">เพิ่มสินค้า</button>
       </form>`);
@@ -341,7 +341,7 @@
     openModal(`
       <h3>ปิดยอดวันนี้</h3>
       <p class="muted">เลือกว่าของที่เหลือแต่ละอย่างไปไหน ข้อมูลนี้ใช้ทำรายงานและคำแนะนำการอบ</p>
-      ${unsold.length ? `<p class="note">${ic("info")} Surprise Box ที่ยังไม่มีคนจอง ${unsold.reduce((s, l) => s + l.qty, 0)} กล่อง (${unsold.reduce((s, l) => s + l.qty * l.pack, 0)} ชิ้น) จะถูกปิดและนับรวมด้านล่าง</p>` : ""}
+      ${unsold.length ? `<p class="note">${ic("info")} กล่องที่ยังไม่มีคนจอง ${unsold.reduce((s, l) => s + l.qty, 0)} กล่อง (${unsold.reduce((s, l) => s + l.qty * l.pack, 0)} ชิ้น) จะถูกปิดและนับรวมด้านล่าง</p>` : ""}
       <form id="cf" class="close-list">
         ${rows.length ? rows.map(({ p, n }) => `<div class="cl"><b>${esc(p.name)}</b><span>${n} ชิ้น</span>
             <select name="${p.id}" data-n="${n}" aria-label="${esc(p.name)} ไปไหน"><option value="donated">ส่งมูลนิธิ</option><option value="wasted">ทิ้ง</option></select></div>`).join("")

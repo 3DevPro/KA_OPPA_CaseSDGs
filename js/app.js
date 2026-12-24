@@ -5,10 +5,10 @@
   const CO2_PER_BAG = 2.5; // kg CO2e per rescued box (TGTG / Yindii estimate)
   const KG_PER_BAG = 1;    // assumption: ~1 kg of food per box
   const COMMISSION = 0.15;
-  const STORE_KEY = "keptok_v5"; // v5: listings became Surprise Boxes
+  const STORE_KEY = "keptok_v8"; // v8: listings titled อาหาร/ขนมเหลือท้ายวัน instead of Surprise Box
 
   const SEED = window.KEPTOK_SEED;
-  const CAT_ICON = { bakery: "croissant", cafe: "coffee", dessert: "cake" };
+  const CAT_ICON = { food: "utensils", bakery: "croissant", cafe: "coffee", dessert: "cake" };
 
   // ---------- state ----------
   const load = () => {
@@ -71,17 +71,16 @@
     $("#listings").innerHTML = list.map(l => `
       <article class="card ${l.qty ? "" : "soldout"}">
         <div class="c-media">
-          ${l.img ? `<img src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.title)}" loading="lazy">` : `<span class="c-icon">${ic(l.icon)}</span>`}
+          ${l.img ? `<img src="assets/img/${esc(l.img)}.jpg" alt="${esc(l.shop)}" loading="lazy">` : `<span class="c-icon">${ic(l.icon)}</span>`}
           <span class="off off-card">ราคาลด</span>
           ${l.isNew ? '<span class="c-new">ใหม่</span>' : ""}
           <span class="c-left ${l.qty && l.qty <= 2 ? "low" : ""}">${l.qty > 0 ? "เหลือ " + l.qty + " กล่อง" : "หมดแล้ว"}</span>
         </div>
         <p class="c-shop">${esc(l.shop)} <span>${esc(l.area)}</span></p>
-        <h3 class="c-title">${esc(l.title)}</h3>
         <p class="c-time">${ic("clock")} รับวันนี้ ${esc(l.from)}-${esc(l.to)}</p>
         <div class="c-foot">
           <span class="price">${baht(l.price)}<s title="ราคาปกติ">${baht(l.orig)}</s></span>
-          <button class="btn btn-ink btn-sm" data-reserve="${esc(l.id)}" ${l.qty ? "" : "disabled"} aria-label="จอง ${esc(l.title)}">จอง</button>
+          <button class="btn btn-ink btn-sm" data-reserve="${esc(l.id)}" ${l.qty ? "" : "disabled"} aria-label="จอง ${esc(l.shop)}">จอง</button>
         </div>
       </article>`).join("");
     $("#emptyMsg").hidden = list.length > 0;
@@ -225,12 +224,12 @@
     const l = {
       id: "m" + Date.now(), shop: f.get("shop").trim(), area: "ร้านของฉัน", cat,
       icon: CAT_ICON[cat], bg: "#e3f2e8",
-      title: "Surprise Box", desc: "",
+      title: cat === "food" ? "อาหารเหลือท้ายวัน" : "ขนมเหลือท้ายวัน", desc: "",
       orig, price, qty: Number(f.get("qty")),
       initQty: Number(f.get("qty")), from: f.get("from"), to: f.get("to"), rating: null, isNew: true,
     };
     state.listings.unshift(l); state.mine.push(l.id); save();
-    renderShop(); toast("ลงขาย Surprise Box แล้ว แจ้งเตือนผู้ติดตามร้านแล้ว");
+    renderShop(); toast("ลงขายแล้ว แจ้งเตือนผู้ติดตามร้านแล้ว");
   });
 
   function renderShop() {

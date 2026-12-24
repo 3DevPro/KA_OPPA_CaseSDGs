@@ -98,15 +98,17 @@ svg.lucide { width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width:
 /* PROBLEM: dark band */
 .sec-dark { background: var(--ink); color: #fff; }
 .sec-dark .photo figcaption { color: #b9c0de; }
-.problem-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; margin: 1.5rem 0 3rem; }
-.big-fact { display: grid; gap: 1.2rem; margin: 0; }
-.big-num { font-size: clamp(3.4rem, 7.5vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; margin: 0; color: var(--yellow); white-space: nowrap; }
-.big-fact p:last-child { max-width: 30em; font-size: 1.15rem; margin: 0; color: #e5e8f5; }
+#problem h2 { margin-bottom: 1.5em; }
+.problem-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; margin: 0; }
 .photo { margin: 0; }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
 .photo figcaption { font-size: .85rem; margin-top: .6rem; }
-.facts { list-style: none; padding: 1.4rem 0 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 1px solid rgba(255,255,255,.18); color: #e5e8f5; }
-.facts b { color: var(--yellow); font-weight: 800; }
+.local-label { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); margin: 0 0 1rem; }
+.local-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; }
+.local-stats li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-lg); padding: 2rem 2.2rem; }
+.stat-num { font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--yellow); margin: 0 0 .9rem; }
+.stat-num small { font-size: .38em; font-weight: 700; letter-spacing: 0; color: #fff; margin-left: .2em; }
+.local-stats li p:last-child { margin: 0; font-size: 1.1rem; color: #e5e8f5; max-width: 22em; }
 
 /* SOLUTION: each pain struck through like an old price, answer below */
 .sol-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
@@ -169,7 +171,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .c-left.low { background: var(--red); color: #fff; }
 .c-shop { font-size: .85rem; font-weight: 600; margin: 0; }
 .c-shop span { font-weight: 400; color: var(--ink-2); margin-left: .3rem; }
-.c-title { font-size: 1.12rem; margin: .1rem 0 .25rem; }
 .c-desc { font-size: .88rem; color: var(--ink-2); margin: 0 0 .5rem; }
 .c-time { font-size: .85rem; font-weight: 600; color: var(--leaf); margin: 0 0 .8rem; }
 .c-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -266,7 +267,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
   .phone { width: 260px; height: 540px; }
   .hero-photo { width: 70%; height: 460px; }
   .hero-visual .sticker { left: auto; right: 6px; top: 16px; width: 84px; height: 84px; }
-  .facts, .kpis, .timeline { grid-template-columns: 1fr; }
+  .kpis, .timeline { grid-template-columns: 1fr; }
   .sdg li { grid-template-columns: 1fr; }
   .sol li { grid-template-columns: 1fr; padding: 1.5rem; }
   .sol li > svg.lucide { grid-row: auto; margin-bottom: .8rem; }

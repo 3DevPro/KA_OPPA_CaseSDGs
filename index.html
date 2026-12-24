@@ -1,372 +1,724 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เก็บตก KepTok | ขนมเหลือท้ายวัน ราคาลด</title>
-  <meta name="description" content="ร้านเบเกอรี่และคาเฟ่จัดขนมเหลือท้ายวันใส่ Surprise Box ขายในราคาลด จองและจ่ายออนไลน์ แล้วมารับที่ร้าน" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-</head>
-<body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="logo" aria-label="KepTok เก็บตก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="22" height="22" rx="6" fill="currentColor"/><circle cx="23.5" cy="8.5" r="6.5" fill="#ffd43b"/></svg><span>KepTok</span></a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#problem">ปัญหา</a>
-        <a href="#solution">โซลูชัน</a>
-        <a href="#how">ขั้นตอน</a>
-        <a href="#sdg">SDGs</a>
-        <a href="#demo">ทดลองใช้</a>
-        <a href="admin.html">หลังบ้านร้าน</a>
-        <a href="#demo" class="btn btn-ink btn-sm nav-cta">เปิดเดโม</a>
-      </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="เมนู"><i data-lucide="menu"></i></button>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เก็บตก KepTok | ขนมเหลือท้ายวัน ราคาลด</title>
+    <meta
+      name="description"
+      content="ร้านอาหาร เบเกอรี่ และคาเฟ่ขายอาหารและขนมเหลือท้ายวันในราคาลด จองและจ่ายออนไลน์ แล้วมารับที่ร้าน"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="logo" aria-label="KepTok เก็บตก"
+          ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect
+              x="2"
+              y="7"
+              width="22"
+              height="22"
+              rx="6"
+              fill="currentColor"
+            />
+            <circle cx="23.5" cy="8.5" r="6.5" fill="#ffd43b" /></svg
+          ><span>KepTok</span></a
+        >
+        <nav class="nav-links" id="navLinks">
+          <a href="#problem">ปัญหา</a>
+          <a href="#solution">โซลูชัน</a>
+          <a href="#how">ขั้นตอน</a>
+          <a href="#sdg">SDGs</a>
+          <a href="#demo">ทดลองใช้</a>
+          <a href="admin.html">หลังบ้านร้าน</a>
+          <a href="#demo" class="btn btn-ink btn-sm nav-cta">เปิดเดโม</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="เมนู">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1><span>ขนมดีๆ</span> <span>ไม่ควรจบ</span> <span>ที่ถังขยะ</span></h1>
-          <p class="lead">จอง Surprise Box ขนมเหลือท้ายวันจากร้านใกล้บ้าน ในราคาที่ลดจากปกติ แล้วมารับก่อนร้านปิด</p>
-          <div class="hero-cta">
-            <a href="#demo" class="btn btn-ink">ลองจองขนม</a>
-            <a href="#demo" class="btn btn-line" data-open-tab="shop">สำหรับร้านค้า</a>
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>
+              <span>อาหารและขนมดีๆ</span> <span>ไม่ควรจบ</span>
+              <span>ที่ถังขยะ</span>
+            </h1>
+            <p class="lead">
+              จองอาหารและขนมเหลือท้ายวันจากร้านใกล้บ้าน ในราคาที่ลดจากปกติ
+              แล้วมารับก่อนร้านปิด
+            </p>
+            <div class="hero-cta">
+              <a href="#demo" class="btn btn-ink">ลองจองอาหารและขนม</a>
+              <a href="#demo" class="btn btn-line" data-open-tab="shop"
+                >สำหรับร้านค้า</a
+              >
+            </div>
+            <ul class="hero-points">
+              <li><i data-lucide="gift"></i>ร้านจัดกล่องเอง ลุ้นว่าได้อะไร</li>
+              <li><i data-lucide="store"></i>รับเองที่ร้าน ไม่มีค่าส่ง</li>
+              <li><i data-lucide="tag"></i>แต่ละร้านกำหนดส่วนลดเอง</li>
+            </ul>
           </div>
-          <ul class="hero-points">
-            <li><i data-lucide="gift"></i>ร้านจัดกล่องเอง ลุ้นว่าได้อะไร</li>
-            <li><i data-lucide="store"></i>รับเองที่ร้าน ไม่มีค่าส่ง</li>
-            <li><i data-lucide="tag"></i>แต่ละร้านกำหนดส่วนลดเอง</li>
+
+          <div
+            class="hero-visual"
+            role="img"
+            aria-label="ตัวอย่างหน้าแอป: รายการขนมลดราคาใกล้คุณ"
+          >
+            <img
+              class="hero-photo"
+              src="assets/img/bread-shop.jpg"
+              alt=""
+              width="960"
+              height="640"
+            />
+            <div class="phone">
+              <div class="ph-bar">
+                <span>18:42</span
+                ><span class="ph-sig"><i></i><i></i><i></i></span>
+              </div>
+              <p class="ph-loc"><i data-lucide="map-pin"></i> ใน มธ.</p>
+              <p class="ph-h">ใกล้คุณตอนนี้</p>
+              <div class="ph-card">
+                <img src="assets/img/croissant.jpg" alt="" /><em class="off"
+                  >ราคาลด</em
+                >
+                <div>
+                  <p class="ph-shop">บ้านอบอุ่น เบเกอรี่</p>
+                  <p class="ph-title">ขนมเหลือท้ายวัน</p>
+                  <p class="ph-time">รับ 19:30-20:30</p>
+                  <p class="ph-price">฿99 <s>฿300</s></p>
+                </div>
+              </div>
+              <div class="ph-card">
+                <img src="assets/img/sourdough.jpg" alt="" /><em class="off"
+                  >ราคาลด</em
+                >
+                <div>
+                  <p class="ph-shop">Dough &amp; Co.</p>
+                  <p class="ph-title">ขนมเหลือท้ายวัน</p>
+                  <p class="ph-time">รับ 19:00-20:00</p>
+                  <p class="ph-price">฿129 <s>฿320</s></p>
+                </div>
+              </div>
+              <div class="ph-card">
+                <img src="assets/img/khao-phat.jpg" alt="" /><em class="off"
+                  >ราคาลด</em
+                >
+                <div>
+                  <p class="ph-shop">ข้าวผัดลุงชัย</p>
+                  <p class="ph-title">อาหารเหลือท้ายวัน</p>
+                  <p class="ph-time">รับ 16:30-17:30</p>
+                  <p class="ph-price">฿79 <s>฿190</s></p>
+                </div>
+              </div>
+              <div class="ph-nav">
+                <span class="on"><i data-lucide="compass"></i>ใกล้ฉัน</span
+                ><span><i data-lucide="heart"></i>ร้านโปรด</span
+                ><span><i data-lucide="ticket"></i>การจอง</span>
+              </div>
+            </div>
+            <span class="sticker sticker-slap">ถูกกว่า<br /><b>ปกติ</b></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section id="problem" class="sec sec-dark">
+        <div class="wrap">
+          <h2>อาหารและขนมที่ขายไม่หมดถูกทิ้งทุกคืน</h2>
+          <div class="problem-grid">
+            <div>
+              <ul class="local-stats">
+                <li>
+                  <p class="stat-num">222 <small>กิโลกรัม/วัน</small></p>
+                  <p>ขยะเศษอาหารเฉลี่ยในธรรมศาสตร์ ปี 2566</p>
+                </li>
+                <li>
+                  <p class="stat-num">30.5 <small>%</small></p>
+                  <p>สัดส่วนเศษอาหารในขยะ เทศบาลเมืองท่าโขลง ปี 2565</p>
+                </li>
+              </ul>
+            </div>
+            <figure class="photo">
+              <img
+                src="assets/img/food-waste-bread.jpg"
+                alt="ขนมปังขึ้นราถูกทิ้งรวมกับเศษอาหาร"
+                loading="lazy"
+                width="960"
+                height="720"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLUTION -->
+      <section id="solution" class="sec">
+        <div class="wrap sol-grid">
+          <div class="sol-head">
+            <h2>
+              <span class="nw">ร้านเล็กเจอ 3 ปัญหา</span>
+              <span class="nw">เก็บตกแก้ในแอปเดียว</span>
+            </h2>
+            <p class="sub">สมัครฟรี คิด 15% เมื่อขายได้</p>
+          </div>
+          <ul class="sol">
+            <li>
+              <i data-lucide="store"></i>
+              <p class="sol-was">
+                <i data-lucide="circle-x"></i>ไม่มีช่องทางขาย GP แอปเดลิเวอรี่
+                30%
+              </p>
+              <h3>ขายอาหารและขนมเหลือท้ายวัน</h3>
+              <p>
+                ร้านจัดของที่เหลือจริงใส่กล่อง และกำหนดส่วนลดเองได้ตามสะดวก
+                ขอแค่ลดจากราคาปกติ ลูกค้าเลือกชิ้นไม่ได้
+                จึงไม่มีใครรอซื้อเมนูโปรดตอนลดราคา และของที่ขายช้าก็ไม่ค้าง
+              </p>
+            </li>
+            <li>
+              <i data-lucide="chart-column"></i>
+              <p class="sol-was">
+                <i data-lucide="circle-x"></i>ไม่มีระบบสต็อก
+              </p>
+              <h3>สต็อกและรายงานของเหลือ</h3>
+              <p>รู้ว่าเหลืออะไรทุกวัน และควรอบน้อยลงเท่าไหร่</p>
+            </li>
+            <li>
+              <i data-lucide="bell-ring"></i>
+              <p class="sol-was">
+                <i data-lucide="circle-x"></i>ไม่มีงบการตลาด
+              </p>
+              <h3>หน้าร้านออนไลน์และแจ้งเตือน</h3>
+              <p>ลูกค้าที่ติดตามร้านได้แจ้งเตือนทาง LINE ทุกครั้งที่ลงของ</p>
+            </li>
           </ul>
         </div>
+      </section>
 
-        <div class="hero-visual" role="img" aria-label="ตัวอย่างหน้าแอป: รายการขนมลดราคาใกล้คุณ">
-          <img class="hero-photo" src="assets/img/bread-shop.jpg" alt="" width="960" height="640" />
-          <div class="phone">
-            <div class="ph-bar"><span>18:42</span><span class="ph-sig"><i></i><i></i><i></i></span></div>
-            <p class="ph-loc"><i data-lucide="map-pin"></i> อารีย์, กรุงเทพฯ</p>
-            <p class="ph-h">ใกล้คุณตอนนี้</p>
-            <div class="ph-card">
-              <img src="assets/img/croissant.jpg" alt="" /><em class="off">ราคาลด</em>
-              <div><p class="ph-shop">บ้านอบอุ่น เบเกอรี่</p><p class="ph-title">Surprise Box</p><p class="ph-time">รับ 19:30-20:30</p><p class="ph-price">฿99 <s>฿300</s></p></div>
-            </div>
-            <div class="ph-card">
-              <img src="assets/img/sourdough.jpg" alt="" /><em class="off">ราคาลด</em>
-              <div><p class="ph-shop">Dough &amp; Co.</p><p class="ph-title">Surprise Box</p><p class="ph-time">รับ 19:00-20:00</p><p class="ph-price">฿129 <s>฿320</s></p></div>
-            </div>
-            <div class="ph-card">
-              <img src="assets/img/pastries.jpg" alt="" /><em class="off">ราคาลด</em>
-              <div><p class="ph-shop">Slow Morning Café</p><p class="ph-title">Surprise Box</p><p class="ph-time">รับ 18:00-19:00</p><p class="ph-price">฿109 <s>฿260</s></p></div>
-            </div>
-            <div class="ph-nav"><span class="on"><i data-lucide="compass"></i>ใกล้ฉัน</span><span><i data-lucide="heart"></i>ร้านโปรด</span><span><i data-lucide="ticket"></i>การจอง</span></div>
+      <!-- HOW: two separate flows -->
+      <section id="how" class="sec sec-blue">
+        <div class="wrap">
+          <h2>Flow การใช้งาน</h2>
+          <div class="flow-group">
+            <h3 class="flow-h flow-shop">
+              <i data-lucide="store"></i>Flow ของร้านค้า
+            </h3>
+            <ol class="flow">
+              <li>
+                <div class="f-vis">
+                  <div class="fv-list">
+                    <img src="assets/img/croissant.jpg" alt="" />
+                    <div>
+                      <b>ขนมเหลือท้ายวัน</b><span class="fv-sub">4 กล่อง</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="f-meta"><time>16:00</time></p>
+                <h3>จัดของเหลือใส่กล่อง</h3>
+                <p>รวมอาหารและขนมที่เหลือใส่กล่อง</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-price">
+                    <small>ราคาปกติ <s>฿110</s></small
+                    ><b>฿ <i>ร้านตั้งเอง</i></b>
+                  </div>
+                </div>
+
+                <h3>ตั้งราคาเอง ลงขาย</h3>
+                <p>ลดตามสะดวกจากราคาปกติ</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-code">
+                    <span>ตรวจรหัสลูกค้า</span><b>BK7Q</b
+                    ><em class="fv-ok"><i data-lucide="check"></i>ตรงกัน</em>
+                  </div>
+                </div>
+                <p class="f-meta"><time>19:30</time></p>
+                <h3>ตรวจรหัส ส่งกล่อง</h3>
+                <p>ลูกค้าแสดงรหัสที่หน้าร้าน</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-money">
+                    <b>+ ฿</b
+                    ><span><i data-lucide="leaf"></i>ขยะอาหารลดลง</span>
+                  </div>
+                </div>
+                <p class="f-meta"><time>21:00</time></p>
+                <h3>เงินเข้าร้าน</h3>
+                <p>ดูยอดขายและของเหลือได้ในหลังบ้าน</p>
+              </li>
+            </ol>
           </div>
-          <span class="sticker sticker-slap">ถูกกว่า<br /><b>ปกติ</b></span>
-        </div>
-      </div>
-    </section>
+          <div class="flow-group">
+            <h3 class="flow-h flow-buyer">
+              <i data-lucide="user-round"></i>Flow ของลูกค้า
+            </h3>
+            <ol class="flow">
+              <li>
+                <div class="f-vis">
+                  <div class="fv-near">
+                    <p><i data-lucide="map-pin"></i>ใกล้ฉัน</p>
+                    <span>แป้งนุ่ม<em>ราคาลด</em></span
+                    ><span>Kanom Pang House<em>ราคาลด</em></span>
+                  </div>
+                </div>
+                <p class="f-meta"><time>17:00</time></p>
+                <h3>เลือกร้านใกล้ฉัน</h3>
+                <p>ผ่านเว็บหรือ LINE</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-pay">
+                    <div class="fv-qr">
+                      <i></i><i></i><i></i><i class="w"></i><i class="w"></i
+                      ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                      ><i class="w"></i><i></i><i class="w"></i><i></i><i></i
+                      ><i></i><i></i><i></i><i></i><i class="w"></i><i></i
+                      ><i class="w"></i><i></i><i></i><i></i><i class="w"></i
+                      ><i class="w"></i><i class="w"></i><i class="w"></i><i></i
+                      ><i class="w"></i><i class="w"></i><i></i><i></i><i></i
+                      ><i class="w"></i><i></i><i class="w"></i><i></i
+                      ><i class="w"></i><i class="w"></i><i class="w"></i
+                      ><i class="w"></i><i></i><i class="w"></i><i></i><i></i
+                      ><i class="w"></i><i></i><i class="w"></i><i class="w"></i
+                      ><i class="w"></i><i></i><i></i><i></i><i></i
+                      ><i class="w"></i><i class="w"></i><i></i><i class="w"></i
+                      ><i class="w"></i><i></i><i></i><i></i><i></i><i></i
+                      ><i class="w"></i><i></i><i></i><i></i><i></i><i></i
+                      ><i></i><i></i><i class="w"></i><i></i><i class="w"></i
+                      ><i class="w"></i><i></i>
+                    </div>
+                    <span class="fv-ok"
+                      ><i data-lucide="check"></i>จ่ายแล้ว</span
+                    >
+                  </div>
+                </div>
 
-    <!-- PROBLEM -->
-    <section id="problem" class="sec sec-dark">
-      <div class="wrap">
-        <h2>ขนมที่ขายไม่หมดถูกทิ้งทุกคืน</h2>
-        <div class="problem-grid">
-          <div class="big-fact">
-            <p class="big-num">9.68 ล้านตัน</p>
-            <p>คือขยะอาหารของไทยในปี 2566 หรือ 36% ของขยะชุมชนทั้งหมด เฉลี่ยคนละ 146 กิโลกรัมต่อปี <span class="src">(กรมควบคุมมลพิษ, สผ.)</span></p>
+                <h3>จองและจ่ายล่วงหน้า</h3>
+                <p>เห็นราคาปกติเทียบกับราคาที่ลดแล้ว</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-code"><span>รหัสรับของ</span><b>BK7Q</b></div>
+                </div>
+
+                <h3>รับรหัส 4 ตัว</h3>
+                <p>เก็บไว้ในหน้าการจองของฉัน</p>
+              </li>
+              <li>
+                <div class="f-vis">
+                  <div class="fv-pick">
+                    <i data-lucide="store"></i><i data-lucide="arrow-right"></i
+                    ><i data-lucide="gift"></i>
+                  </div>
+                </div>
+                <p class="f-meta"><time>19:30</time></p>
+                <h3>มารับที่ร้าน</h3>
+                <p>แสดงรหัส แล้วลุ้นว่าในกล่องมีอะไร</p>
+              </li>
+            </ol>
           </div>
-          <figure class="photo">
-            <img src="assets/img/food-waste-bread.jpg" alt="ขนมปังขึ้นราถูกทิ้งรวมกับเศษอาหาร" loading="lazy" width="960" height="720" />
-          </figure>
         </div>
-        <ul class="facts">
-          <li>ร้านอาหารเสียรายได้ไปกับของที่ทิ้งได้ถึง <b>16%</b> <span class="src">(Yindii, BOI)</span></li>
-          <li>ทั่วโลกทิ้งอาหาร <b>1.05 พันล้านตัน</b> ในปี 2565 <span class="src">(UNEP)</span></li>
-        </ul>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- SOLUTION -->
-    <section id="solution" class="sec">
-      <div class="wrap sol-grid">
-        <div class="sol-head">
-          <h2><span class="nw">ร้านเล็กเจอ 3 ปัญหา</span> <span class="nw">เก็บตกแก้ในแอปเดียว</span></h2>
-          <p class="sub">สมัครฟรี คิด 15% เมื่อขายได้</p>
-        </div>
-        <ul class="sol">
-          <li>
-            <i data-lucide="store"></i>
-            <p class="sol-was"><i data-lucide="circle-x"></i>ไม่มีช่องทางขาย GP แอปเดลิเวอรี่ 30%</p>
-            <h3>ระบายขนมเหลือด้วย Surprise Box</h3>
-            <p>ร้านจัดของที่เหลือจริงใส่กล่อง และกำหนดส่วนลดเองได้ตามสะดวก ขอแค่ลดจากราคาปกติ ลูกค้าเลือกชิ้นไม่ได้ จึงไม่มีใครรอซื้อเมนูโปรดตอนลดราคา และของที่ขายช้าก็ไม่ค้าง</p>
-          </li>
-          <li>
-            <i data-lucide="chart-column"></i>
-            <p class="sol-was"><i data-lucide="circle-x"></i>ไม่มีระบบสต็อก</p>
-            <h3>สต็อกและรายงานของเหลือ</h3>
-            <p>รู้ว่าเหลืออะไรทุกวัน และควรอบน้อยลงเท่าไหร่</p>
-          </li>
-          <li>
-            <i data-lucide="bell-ring"></i>
-            <p class="sol-was"><i data-lucide="circle-x"></i>ไม่มีงบการตลาด</p>
-            <h3>หน้าร้านออนไลน์และแจ้งเตือน</h3>
-            <p>ลูกค้าที่ติดตามร้านได้แจ้งเตือนทาง LINE ทุกครั้งที่ลงของ</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- HOW: two separate flows -->
-    <section id="how" class="sec sec-blue">
-      <div class="wrap">
-        <h2>Flow การใช้งาน</h2>
-        <div class="flow-group">
-          <h3 class="flow-h flow-shop"><i data-lucide="store"></i>Flow ของร้านค้า</h3>
-          <ol class="flow">
-            <li>
-              <div class="f-vis"><div class="fv-list"><img src="assets/img/croissant.jpg" alt="" /><div><b>Surprise Box</b><span class="fv-sub">4 กล่อง</span></div></div></div>
-              <p class="f-meta"><time>16:00</time></p>
-              <h3>จัดของเหลือใส่กล่อง</h3>
-              <p>รวมขนมที่เหลือเป็น Surprise Box</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-price"><small>ราคาปกติ <s>฿110</s></small><b>฿ <i>ร้านตั้งเอง</i></b></div></div>
-              
-              <h3>ตั้งราคาเอง ลงขาย</h3>
-              <p>ลดตามสะดวกจากราคาปกติ</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-code"><span>ตรวจรหัสลูกค้า</span><b>BK7Q</b><em class="fv-ok"><i data-lucide="check"></i>ตรงกัน</em></div></div>
-              <p class="f-meta"><time>19:30</time></p>
-              <h3>ตรวจรหัส ส่งกล่อง</h3>
-              <p>ลูกค้าแสดงรหัสที่หน้าร้าน</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-money"><b>+ ฿</b><span><i data-lucide="leaf"></i>ขยะอาหารลดลง</span></div></div>
-              <p class="f-meta"><time>21:00</time></p>
-              <h3>เงินเข้าร้าน</h3>
-              <p>ดูยอดขายและของเหลือได้ในหลังบ้าน</p>
-            </li>
-          </ol>
-        </div>
-        <div class="flow-group">
-          <h3 class="flow-h flow-buyer"><i data-lucide="user-round"></i>Flow ของลูกค้า</h3>
-          <ol class="flow">
-            <li>
-              <div class="f-vis"><div class="fv-near"><p><i data-lucide="map-pin"></i>ใกล้ฉัน</p><span>แป้งนุ่ม<em>ราคาลด</em></span><span>Kanom Pang House<em>ราคาลด</em></span></div></div>
-              <p class="f-meta"><time>17:00</time></p>
-              <h3>เลือกร้านใกล้ฉัน</h3>
-              <p>ผ่านเว็บหรือ LINE</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-pay"><div class="fv-qr"><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i></div><span class="fv-ok"><i data-lucide="check"></i>จ่ายแล้ว</span></div></div>
-              
-              <h3>จองและจ่ายล่วงหน้า</h3>
-              <p>เห็นราคาปกติเทียบกับราคาที่ลดแล้ว</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-code"><span>รหัสรับของ</span><b>BK7Q</b></div></div>
-              
-              <h3>รับรหัส 4 ตัว</h3>
-              <p>เก็บไว้ในหน้าการจองของฉัน</p>
-            </li>
-            <li>
-              <div class="f-vis"><div class="fv-pick"><i data-lucide="store"></i><i data-lucide="arrow-right"></i><i data-lucide="gift"></i></div></div>
-              <p class="f-meta"><time>19:30</time></p>
-              <h3>มารับที่ร้าน</h3>
-              <p>แสดงรหัส แล้วลุ้นว่าในกล่องมีอะไร</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- SDG -->
-    <section id="sdg" class="sec">
-      <div class="wrap">
-        <h2>โซลูชันนี้ตอบ SDGs ข้อไหนบ้าง</h2>
-        <p class="sub">จับคู่สิ่งที่ KepTok ทำกับเป้าหมายที่เกี่ยวข้อง</p>
-        <ul class="sdg">
-          <li style="--c:#a21942">
-            <span class="sdg-no"><small>SDG</small>8</span>
-            <div>
-              <h3>งานที่มีคุณค่าและการเติบโตทางเศรษฐกิจ</h3>
-              <p class="sdg-t">เป้าหมาย 8.3 สนับสนุนวิสาหกิจขนาดเล็ก</p>
-              <p class="sdg-sol"><b>โซลูชันเรา</b>ช่องทางขายขนมเหลือที่ร้านตั้งราคาเองได้</p>
-              <p>ร้านเล็กมีรายได้จากของที่เคยเป็นต้นทุนจม สมัครฟรี จ่ายเมื่อขายได้</p>
-            </div>
-          </li>
-          <li style="--c:#fd9d24">
-            <span class="sdg-no"><small>SDG</small>11</span>
-            <div>
-              <h3>เมืองและชุมชนที่ยั่งยืน</h3>
-              <p class="sdg-t">เป้าหมาย 11.6 ลดผลกระทบจากขยะของเมือง</p>
-              <p class="sdg-sol"><b>โซลูชันเรา</b>จองผ่านเว็บหรือ LINE แล้วเดินไปรับที่ร้านในย่าน</p>
-              <p>คนในชุมชนเข้าถึงขนมดีในราคาต่ำกว่าปกติ และขนมเหลือไม่ไปกองรวมกับขยะชุมชน</p>
-            </div>
-          </li>
-          <li style="--c:#bf8b2e">
-            <span class="sdg-no"><small>SDG</small>12</span>
-            <div>
-              <h3>การบริโภคและการผลิตที่รับผิดชอบ</h3>
-              <p class="sdg-t">เป้าหมาย 12.3 ลดขยะอาหารลงครึ่งหนึ่งภายในปี 2573</p>
-              <p class="sdg-sol"><b>โซลูชันเรา</b>Surprise Box และรายงานของเหลือ 7 วัน</p>
-              <p>ขนมเหลือถูกขายก่อนร้านปิดแทนการทิ้ง และร้านวางแผนอบให้พอดีขึ้นตั้งแต่ต้นทาง</p>
-            </div>
-          </li>
-          <li style="--c:#3f7e44">
-            <span class="sdg-no"><small>SDG</small>13</span>
-            <div>
-              <h3>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</h3>
-              <p class="sdg-t">ลดก๊าซเรือนกระจกจากอาหารที่ถูกฝังกลบ</p>
-              <p class="sdg-sol"><b>โซลูชันเรา</b>แสดง CO₂e ที่ลดได้ให้ร้านและลูกค้าเห็น</p>
-              <p>อาหารที่ถูกกินไม่ต้องไปย่อยสลายในหลุมฝังกลบ ซึ่งเป็นแหล่งปล่อยก๊าซมีเทน</p>
-            </div>
-          </li>
-        </ul>
-
-        <h2 class="pillars-h">สรุปผลที่เกิดขึ้น 3 ด้าน</h2>
-        <ul class="pillars">
-          <li class="p-eco">
-            <i data-lucide="hand-coins"></i>
-            <h3>เศรษฐกิจ</h3>
-            <ul><li>ร้านมีรายได้เพิ่มจากขนมที่เคยต้องทิ้ง</li><li>ลดต้นทุนจม และวางแผนการอบได้แม่นขึ้น</li><li>ลูกค้าประหยัดกว่าซื้อราคาปกติ</li></ul>
-            <p class="p-tags"><span style="--c:#a21942">SDG 8</span></p>
-          </li>
-          <li class="p-soc">
-            <i data-lucide="users-round"></i>
-            <h3>สังคม</h3>
-            <ul><li>คนในย่านเข้าถึงขนมคุณภาพดีได้ง่ายขึ้น</li><li>ลูกค้าใหม่ได้รู้จักร้านเล็กใกล้บ้าน</li><li>เรื่องขยะอาหารกลายเป็นเรื่องใกล้ตัว</li></ul>
-            <p class="p-tags"><span style="--c:#fd9d24">SDG 11</span></p>
-          </li>
-          <li class="p-env">
-            <i data-lucide="leaf"></i>
-            <h3>สิ่งแวดล้อม</h3>
-            <ul><li>ขนมถูกกินแทนที่จะถูกทิ้ง</li><li>ลดก๊าซเรือนกระจกจากหลุมฝังกลบ</li><li>ใช้วัตถุดิบและพลังงานที่อบไปแล้วให้คุ้ม</li></ul>
-            <p class="p-tags"><span style="--c:#bf8b2e">SDG 12</span><span style="--c:#3f7e44">SDG 13</span></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- DEMO -->
-    <section id="demo" class="sec">
-      <div class="wrap">
-        <h2>ทดลองใช้</h2>
-        <p class="sub">ร้านและราคาเป็นตัวอย่าง แต่ละร้านกำหนดส่วนลดเอง ไม่มีการตัดเงินจริง</p>
-
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="buyer">ลูกค้า</button>
-          <button class="tab" data-tab="orders">การจองของฉัน <span class="badge" id="orderCount">0</span></button>
-          <button class="tab" data-tab="shop">หลังร้าน</button>
-        </div>
-
-        <!-- Buyer -->
-        <div class="panel active" id="panel-buyer">
-          <div class="filters">
-            <input type="search" id="q" placeholder="ค้นหาร้านหรือเมนู" aria-label="ค้นหา" />
-            <select id="area" aria-label="ย่าน"><option value="">ทุกย่าน</option></select>
-            <select id="cat" aria-label="ประเภท">
-              <option value="">ทุกประเภท</option>
-              <option value="bakery">เบเกอรี่</option>
-              <option value="cafe">คาเฟ่</option>
-              <option value="dessert">ขนมไทย / ของหวาน</option>
-            </select>
-            <select id="sort" aria-label="เรียงตาม">
-              <option value="time">รับเร็วสุด</option>
-              <option value="price">ราคาต่ำสุด</option>
-              <option value="discount">ลดเยอะสุด</option>
-            </select>
-          </div>
-          <div class="shelf" id="listings"></div>
-          <p class="empty" id="emptyMsg" hidden>ไม่พบรายการ ลองเปลี่ยนคำค้นหรือย่าน</p>
-        </div>
-
-        <!-- Orders -->
-        <div class="panel" id="panel-orders">
-          <div id="orders"></div>
-        </div>
-
-        <!-- Shop -->
-        <div class="panel" id="panel-shop">
-          <div class="shop-wrap">
-            <form id="listForm" class="form">
-              <h3>ลง Surprise Box วันนี้</h3>
-              <p class="muted">หลังร้านของ <b id="myShopName">ร้านของฉัน</b>. ระบบสต็อกและคิวรับของเต็มรูปแบบอยู่ที่ <a href="admin.html">หน้าหลังบ้าน</a></p>
-              <label>ชื่อร้าน<input name="shop" required maxlength="40" value="ร้านของฉัน" /></label>
-              <div class="row">
-                <label>ราคาปกติรวมในกล่อง (฿)<input name="orig" type="number" min="20" value="300" required /></label>
-                <label>ราคาขายที่ร้านตั้ง (฿)<input name="price" type="number" min="1" placeholder="ต่ำกว่าราคาปกติ" required /></label>
-                <label>จำนวนกล่อง<input name="qty" type="number" min="1" max="50" value="5" required /></label>
+      <!-- SDG -->
+      <section id="sdg" class="sec">
+        <div class="wrap">
+          <h2>โซลูชันนี้ตอบ SDGs ข้อไหนบ้าง</h2>
+          <p class="sub">จับคู่สิ่งที่ KepTok ทำกับเป้าหมายที่เกี่ยวข้อง</p>
+          <ul class="sdg">
+            <li style="--c: #a21942">
+              <span class="sdg-no"><small>SDG</small>8</span>
+              <div>
+                <h3>งานที่มีคุณค่าและการเติบโตทางเศรษฐกิจ</h3>
+                <p class="sdg-t">เป้าหมาย 8.3 สนับสนุนวิสาหกิจขนาดเล็ก</p>
+                <p class="sdg-sol">
+                  <b>โซลูชันเรา</b>ช่องทางขายขนมเหลือที่ร้านตั้งราคาเองได้
+                </p>
+                <p>
+                  ร้านเล็กมีรายได้จากของที่เคยเป็นต้นทุนจม สมัครฟรี
+                  จ่ายเมื่อขายได้
+                </p>
               </div>
-              <div class="row">
-                <label>รับตั้งแต่<input name="from" type="time" value="19:00" required /></label>
-                <label>ถึง<input name="to" type="time" value="20:00" required /></label>
-                <label>ประเภท<select name="cat"><option value="bakery">เบเกอรี่</option><option value="cafe">คาเฟ่</option><option value="dessert">ของหวาน</option></select></label>
+            </li>
+            <li style="--c: #fd9d24">
+              <span class="sdg-no"><small>SDG</small>11</span>
+              <div>
+                <h3>เมืองและชุมชนที่ยั่งยืน</h3>
+                <p class="sdg-t">เป้าหมาย 11.6 ลดผลกระทบจากขยะของเมือง</p>
+                <p class="sdg-sol">
+                  <b>โซลูชันเรา</b>จองผ่านเว็บหรือ LINE
+                  แล้วเดินไปรับที่ร้านในย่าน
+                </p>
+                <p>
+                  คนในชุมชนเข้าถึงขนมดีในราคาต่ำกว่าปกติ
+                  และขนมเหลือไม่ไปกองรวมกับขยะชุมชน
+                </p>
               </div>
-              <p class="calc" id="shopCalc"></p>
-              <button class="btn btn-ink" type="submit">ลงขาย</button>
-            </form>
+            </li>
+            <li style="--c: #bf8b2e">
+              <span class="sdg-no"><small>SDG</small>12</span>
+              <div>
+                <h3>การบริโภคและการผลิตที่รับผิดชอบ</h3>
+                <p class="sdg-t">
+                  เป้าหมาย 12.3 ลดขยะอาหารลงครึ่งหนึ่งภายในปี 2573
+                </p>
+                <p class="sdg-sol">
+                  <b>โซลูชันเรา</b>ขายอาหารและขนมเหลือท้ายวัน และรายงานของเหลือ
+                  7 วัน
+                </p>
+                <p>
+                  ขนมเหลือถูกขายก่อนร้านปิดแทนการทิ้ง
+                  และร้านวางแผนอบให้พอดีขึ้นตั้งแต่ต้นทาง
+                </p>
+              </div>
+            </li>
+            <li style="--c: #3f7e44">
+              <span class="sdg-no"><small>SDG</small>13</span>
+              <div>
+                <h3>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</h3>
+                <p class="sdg-t">ลดก๊าซเรือนกระจกจากอาหารที่ถูกฝังกลบ</p>
+                <p class="sdg-sol">
+                  <b>โซลูชันเรา</b>แสดง CO₂e ที่ลดได้ให้ร้านและลูกค้าเห็น
+                </p>
+                <p>
+                  อาหารที่ถูกกินไม่ต้องไปย่อยสลายในหลุมฝังกลบ
+                  ซึ่งเป็นแหล่งปล่อยก๊าซมีเทน
+                </p>
+              </div>
+            </li>
+          </ul>
 
-            <div class="shop-side">
-              <dl class="kpis">
-                <div><dt>ขายได้</dt><dd id="kSold">0</dd></div>
-                <div><dt>รายได้ร้าน</dt><dd id="kRev">฿0</dd></div>
-                <div><dt>อาหารที่ไม่ถูกทิ้ง</dt><dd id="kKg">0 กก.</dd></div>
-                <div><dt>CO₂e ที่ลดได้</dt><dd id="kCo2">0 กก.</dd></div>
-              </dl>
-              <h3>รายการวันนี้</h3>
-              <div id="myListings" class="mini-list"><p class="muted">ยังไม่มีรายการ</p></div>
-              <h3>ของเหลือ 7 วันล่าสุด <span class="muted small">(ตัวอย่าง)</span></h3>
-              <div class="bars" id="wasteBars"></div>
-              <p class="muted small">วันจันทร์เหลือมากสุด ระบบจึงแนะนำให้อบครัวซองต์วันจันทร์น้อยลง 20%</p>
+          <h2 class="pillars-h">สรุปผลที่เกิดขึ้น 3 ด้าน</h2>
+          <ul class="pillars">
+            <li class="p-eco">
+              <i data-lucide="hand-coins"></i>
+              <h3>เศรษฐกิจ</h3>
+              <ul>
+                <li>ร้านมีรายได้เพิ่มจากขนมที่เคยต้องทิ้ง</li>
+                <li>ลดต้นทุนจม และวางแผนการอบได้แม่นขึ้น</li>
+                <li>ลูกค้าประหยัดกว่าซื้อราคาปกติ</li>
+              </ul>
+              <p class="p-tags"><span style="--c: #a21942">SDG 8</span></p>
+            </li>
+            <li class="p-soc">
+              <i data-lucide="users-round"></i>
+              <h3>สังคม</h3>
+              <ul>
+                <li>คนในย่านเข้าถึงขนมคุณภาพดีได้ง่ายขึ้น</li>
+                <li>ลูกค้าใหม่ได้รู้จักร้านเล็กใกล้บ้าน</li>
+                <li>เรื่องขยะอาหารกลายเป็นเรื่องใกล้ตัว</li>
+              </ul>
+              <p class="p-tags"><span style="--c: #fd9d24">SDG 11</span></p>
+            </li>
+            <li class="p-env">
+              <i data-lucide="leaf"></i>
+              <h3>สิ่งแวดล้อม</h3>
+              <ul>
+                <li>ขนมถูกกินแทนที่จะถูกทิ้ง</li>
+                <li>ลดก๊าซเรือนกระจกจากหลุมฝังกลบ</li>
+                <li>ใช้วัตถุดิบและพลังงานที่อบไปแล้วให้คุ้ม</li>
+              </ul>
+              <p class="p-tags">
+                <span style="--c: #bf8b2e">SDG 12</span
+                ><span style="--c: #3f7e44">SDG 13</span>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- DEMO -->
+      <section id="demo" class="sec">
+        <div class="wrap">
+          <h2>ทดลองใช้</h2>
+          <p class="sub">
+            ร้านและราคาเป็นตัวอย่าง แต่ละร้านกำหนดส่วนลดเอง ไม่มีการตัดเงินจริง
+          </p>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="buyer">ลูกค้า</button>
+            <button class="tab" data-tab="orders">
+              การจองของฉัน <span class="badge" id="orderCount">0</span>
+            </button>
+            <button class="tab" data-tab="shop">หลังร้าน</button>
+          </div>
+
+          <!-- Buyer -->
+          <div class="panel active" id="panel-buyer">
+            <div class="filters">
+              <input
+                type="search"
+                id="q"
+                placeholder="ค้นหาร้านหรือเมนู"
+                aria-label="ค้นหา"
+              />
+              <select id="area" aria-label="ย่าน">
+                <option value="">ทุกย่าน</option>
+              </select>
+              <select id="cat" aria-label="ประเภท">
+                <option value="">ทุกประเภท</option>
+                <option value="food">อาหาร</option>
+                <option value="bakery">เบเกอรี่</option>
+                <option value="cafe">คาเฟ่</option>
+                <option value="dessert">ขนมไทย / ของหวาน</option>
+              </select>
+              <select id="sort" aria-label="เรียงตาม">
+                <option value="time">รับเร็วสุด</option>
+                <option value="price">ราคาต่ำสุด</option>
+                <option value="discount">ลดเยอะสุด</option>
+              </select>
+            </div>
+            <div class="shelf" id="listings"></div>
+            <p class="empty" id="emptyMsg" hidden>
+              ไม่พบรายการ ลองเปลี่ยนคำค้นหรือย่าน
+            </p>
+          </div>
+
+          <!-- Orders -->
+          <div class="panel" id="panel-orders">
+            <div id="orders"></div>
+          </div>
+
+          <!-- Shop -->
+          <div class="panel" id="panel-shop">
+            <div class="shop-wrap">
+              <form id="listForm" class="form">
+                <h3>ลงขายอาหารและขนมที่เหลือท้ายวัน</h3>
+                <p class="muted">
+                  หลังร้านของ <b id="myShopName">ร้านของฉัน</b>.
+                  ระบบสต็อกและคิวรับของเต็มรูปแบบอยู่ที่
+                  <a href="admin.html">หน้าหลังบ้าน</a>
+                </p>
+                <label
+                  >ชื่อร้าน<input
+                    name="shop"
+                    required
+                    maxlength="40"
+                    value="ร้านของฉัน"
+                /></label>
+                <div class="row">
+                  <label
+                    >ราคาปกติรวมในกล่อง (฿)<input
+                      name="orig"
+                      type="number"
+                      min="20"
+                      value="300"
+                      required
+                  /></label>
+                  <label
+                    >ราคาขายที่ร้านตั้ง (฿)<input
+                      name="price"
+                      type="number"
+                      min="1"
+                      placeholder="ต่ำกว่าราคาปกติ"
+                      required
+                  /></label>
+                  <label
+                    >จำนวนกล่อง<input
+                      name="qty"
+                      type="number"
+                      min="1"
+                      max="50"
+                      value="5"
+                      required
+                  /></label>
+                </div>
+                <div class="row">
+                  <label
+                    >รับตั้งแต่<input
+                      name="from"
+                      type="time"
+                      value="19:00"
+                      required
+                  /></label>
+                  <label
+                    >ถึง<input name="to" type="time" value="20:00" required
+                  /></label>
+                  <label
+                    >ประเภท<select name="cat">
+                      <option value="food">อาหาร</option>
+                      <option value="bakery">เบเกอรี่</option>
+                      <option value="cafe">คาเฟ่</option>
+                      <option value="dessert">ของหวาน</option>
+                    </select></label
+                  >
+                </div>
+                <p class="calc" id="shopCalc"></p>
+                <button class="btn btn-ink" type="submit">ลงขาย</button>
+              </form>
+
+              <div class="shop-side">
+                <dl class="kpis">
+                  <div>
+                    <dt>ขายได้</dt>
+                    <dd id="kSold">0</dd>
+                  </div>
+                  <div>
+                    <dt>รายได้ร้าน</dt>
+                    <dd id="kRev">฿0</dd>
+                  </div>
+                  <div>
+                    <dt>อาหารที่ไม่ถูกทิ้ง</dt>
+                    <dd id="kKg">0 กก.</dd>
+                  </div>
+                  <div>
+                    <dt>CO₂e ที่ลดได้</dt>
+                    <dd id="kCo2">0 กก.</dd>
+                  </div>
+                </dl>
+                <h3>รายการวันนี้</h3>
+                <div id="myListings" class="mini-list">
+                  <p class="muted">ยังไม่มีรายการ</p>
+                </div>
+                <h3>
+                  ของเหลือ 7 วันล่าสุด
+                  <span class="muted small">(ตัวอย่าง)</span>
+                </h3>
+                <div class="bars" id="wasteBars"></div>
+                <p class="muted small">
+                  วันจันทร์เหลือมากสุด ระบบจึงแนะนำให้อบครัวซองต์วันจันทร์น้อยลง
+                  20%
+                </p>
+              </div>
             </div>
           </div>
         </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p class="logo">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect
+              x="2"
+              y="7"
+              width="22"
+              height="22"
+              rx="6"
+              fill="currentColor"
+            />
+            <circle cx="23.5" cy="8.5" r="6.5" fill="#ffd43b" /></svg
+          ><span>KepTok</span>
+        </p>
+        <p>ทีม KA OPPA, Case SDGs</p>
+        <p class="small">ร้านในเดโมเป็นร้านสมมติ ไม่มีการตัดเงินจริง</p>
+        <details class="credits">
+          <summary>เครดิตภาพ (Wikimedia Commons)</summary>
+          <ul>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Khao_man_gai.jpg"
+                >Khao man gai</a
+              >, stu_spivack, CC BY-SA 2.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg"
+                >Basil fried crispy pork with rice</a
+              >, Iudexvivorum, CC0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Khao_phat_thale_(rice_fried_with_seafood),_2018-05-20.jpg"
+                >Khao phat thale (rice fried with seafood)</a
+              >, Bitterschoko, CC0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Bread_in_shop.jpg"
+                >Bread in shop</a
+              >, GeoMancer448, CC BY 4.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Food_waste_with_moldy_bread.jpg"
+                >Food waste with moldy bread</a
+              >, Nick Saltmarsh, CC BY 2.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg"
+                >Croissants au beurre</a
+              >, Herry Wibisono, CC0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Pastries_-_Cambridge,_MA_-_01.jpg"
+                >Pastries, Cambridge MA</a
+              >, Daderot, CC0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Pastries_on_display_in_Naples.jpg"
+                >Pastries on display in Naples</a
+              >, Enzo Abramo, CC0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Thai_sweets_shop_-_2011-03-18_-_001.jpg"
+                >Thai sweets shop</a
+              >, Michael Cory, CC BY 2.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Thai_market_sweets_01.jpg"
+                >Thai market sweets</a
+              >, Takeaway, CC BY-SA 3.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg"
+                >Sliced loaf of sourdough bread</a
+              >, Nutrition, Food Safety &amp; Health, CC0
+            </li>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Doughnut.jpg"
+                >Doughnut</a
+              >, Angeldm, CC BY-SA 3.0
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Croissant_sandwich_in_coffeehouse.jpg"
+                >Croissant sandwich in coffeehouse</a
+              >, Geoffreyrabbit, CC BY-SA 4.0
+            </li>
+          </ul>
+        </details>
       </div>
-    </section>
+    </footer>
 
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <p class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="22" height="22" rx="6" fill="currentColor"/><circle cx="23.5" cy="8.5" r="6.5" fill="#ffd43b"/></svg><span>KepTok</span></p>
-      <p>ทีม KA OPPA, Case SDGs</p>
-      <p class="small">ร้านในเดโมเป็นร้านสมมติ ไม่มีการตัดเงินจริง</p>
-      <details class="credits">
-        <summary>เครดิตภาพ (Wikimedia Commons)</summary>
-        <ul>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Bread_in_shop.jpg">Bread in shop</a>, GeoMancer448, CC BY 4.0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Food_waste_with_moldy_bread.jpg">Food waste with moldy bread</a>, Nick Saltmarsh, CC BY 2.0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg">Croissants au beurre</a>, Herry Wibisono, CC0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Pastries_-_Cambridge,_MA_-_01.jpg">Pastries, Cambridge MA</a>, Daderot, CC0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Pastries_on_display_in_Naples.jpg">Pastries on display in Naples</a>, Enzo Abramo, CC0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Thai_sweets_shop_-_2011-03-18_-_001.jpg">Thai sweets shop</a>, Michael Cory, CC BY 2.0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Thai_market_sweets_01.jpg">Thai market sweets</a>, Takeaway, CC BY-SA 3.0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg">Sliced loaf of sourdough bread</a>, Nutrition, Food Safety &amp; Health, CC0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Doughnut.jpg">Doughnut</a>, Angeldm, CC BY-SA 3.0</li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Croissant_sandwich_in_coffeehouse.jpg">Croissant sandwich in coffeehouse</a>, Geoffreyrabbit, CC BY-SA 4.0</li>
-        </ul>
-      </details>
+    <div class="modal" id="modal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <button class="modal-x" id="modalClose" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+        <div id="modalBody"></div>
+      </div>
     </div>
-  </footer>
 
-  <div class="modal" id="modal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true">
-      <button class="modal-x" id="modalClose" aria-label="ปิด"><i data-lucide="x"></i></button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
+    <div class="toast" id="toast" role="status"></div>
 
-  <div class="toast" id="toast" role="status"></div>
-
-  <script src="js/seed.js"></script>
-  <script src="js/app.js"></script>
-</body>
+    <script src="js/seed.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
