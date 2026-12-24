@@ -37,10 +37,9 @@
           <a href="#problem">ปัญหา</a>
           <a href="#solution">โซลูชัน</a>
           <a href="#how">ขั้นตอน</a>
+          <a href="#dashboard">แดชบอร์ด</a>
           <a href="#sdg">SDGs</a>
-          <a href="#demo">ทดลองใช้</a>
           <a href="admin.html">หลังบ้านร้าน</a>
-          <a href="#demo" class="btn btn-ink btn-sm nav-cta">เปิดเดโม</a>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="เมนู">
           <i data-lucide="menu"></i>
@@ -62,10 +61,8 @@
               แล้วมารับก่อนร้านปิด
             </p>
             <div class="hero-cta">
-              <a href="#demo" class="btn btn-ink">ลองจองอาหารและขนม</a>
-              <a href="#demo" class="btn btn-line" data-open-tab="shop"
-                >สำหรับร้านค้า</a
-              >
+              <a href="#how" class="btn btn-ink">ลองจองอาหารและขนม</a>
+              <a href="admin.html" class="btn btn-line">สำหรับร้านค้า</a>
             </div>
             <ul class="hero-points">
               <li><i data-lucide="gift"></i>ร้านจัดกล่องเอง ลุ้นว่าได้อะไร</li>
@@ -340,6 +337,57 @@
         </div>
       </section>
 
+      <!-- DASHBOARD: public, platform-wide. Numbers are simulated by js/dashboard.js -->
+      <section id="dashboard" class="sec">
+        <div class="wrap">
+          <h2>แดชบอร์ดสาธารณะ</h2>
+          <p class="sub">
+            ทุกคนดูได้ว่าร้านในและรอบ มธ. ขายของเหลือไปได้เท่าไหร่
+            <span class="sim-tag">ข้อมูลจำลองสำหรับเดโม</span>
+          </p>
+
+          <h3 class="dash-h">ยอดขายวันนี้ <small id="dashToday"></small></h3>
+          <dl class="kpis-pub" id="dashKpis"></dl>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>อาหารที่ไม่ถูกทิ้งรายวัน</h3>
+                <p class="small muted">กิโลกรัม แยกตามพื้นที่ร้าน</p>
+              </div>
+              <div class="seg" role="group" aria-label="ช่วงเวลา">
+                <button type="button" data-days="7">7 วัน</button>
+                <button type="button" data-days="30" class="on">30 วัน</button>
+              </div>
+            </div>
+            <ul class="dash-legend" id="dashLegend"></ul>
+            <div class="dash-chart" id="dashChart"></div>
+            <div class="dash-tip" id="dashTip" hidden></div>
+            <details class="dash-table">
+              <summary>ดูเป็นตาราง</summary>
+              <div class="tbl-scroll"><table id="dashTable"></table></div>
+            </details>
+          </div>
+
+          <div class="dash-card report">
+            <div class="dash-card-head">
+              <div>
+                <h3>รายงานสาธารณะ 30 วันล่าสุด</h3>
+                <p class="small muted" id="repRange"></p>
+              </div>
+            </div>
+            <dl class="rep-sum" id="repSum"></dl>
+            <table class="rep-tbl" id="repTbl"></table>
+            <p class="small muted rep-note">
+              คิดน้ำหนักเฉลี่ยกล่องละ 0.6 กก. รายได้ร้านหลังหักค่าคอม 15%
+              ส่วนที่ผู้ซื้อประหยัดคือราคาปกติลบราคาที่จ่าย ตัวเลขทั้งหมดเป็นข้อมูลจำลอง
+            </p>
+          </div>
+
+          <a href="admin.html" class="btn btn-line">ดูหลังบ้านร้านแบบเต็ม</a>
+        </div>
+      </section>
+
       <!-- SDG -->
       <section id="sdg" class="sec">
         <div class="wrap">
@@ -446,164 +494,6 @@
           </ul>
         </div>
       </section>
-
-      <!-- DEMO -->
-      <section id="demo" class="sec">
-        <div class="wrap">
-          <h2>ทดลองใช้</h2>
-          <p class="sub">
-            ร้านและราคาเป็นตัวอย่าง แต่ละร้านกำหนดส่วนลดเอง ไม่มีการตัดเงินจริง
-          </p>
-
-          <div class="tabs" role="tablist">
-            <button class="tab active" data-tab="buyer">ลูกค้า</button>
-            <button class="tab" data-tab="orders">
-              การจองของฉัน <span class="badge" id="orderCount">0</span>
-            </button>
-            <button class="tab" data-tab="shop">หลังร้าน</button>
-          </div>
-
-          <!-- Buyer -->
-          <div class="panel active" id="panel-buyer">
-            <div class="filters">
-              <input
-                type="search"
-                id="q"
-                placeholder="ค้นหาร้านหรือเมนู"
-                aria-label="ค้นหา"
-              />
-              <select id="area" aria-label="ย่าน">
-                <option value="">ทุกย่าน</option>
-              </select>
-              <select id="cat" aria-label="ประเภท">
-                <option value="">ทุกประเภท</option>
-                <option value="food">อาหาร</option>
-                <option value="bakery">เบเกอรี่</option>
-                <option value="cafe">คาเฟ่</option>
-                <option value="dessert">ขนมไทย / ของหวาน</option>
-              </select>
-              <select id="sort" aria-label="เรียงตาม">
-                <option value="time">รับเร็วสุด</option>
-                <option value="price">ราคาต่ำสุด</option>
-                <option value="discount">ลดเยอะสุด</option>
-              </select>
-            </div>
-            <div class="shelf" id="listings"></div>
-            <p class="empty" id="emptyMsg" hidden>
-              ไม่พบรายการ ลองเปลี่ยนคำค้นหรือย่าน
-            </p>
-          </div>
-
-          <!-- Orders -->
-          <div class="panel" id="panel-orders">
-            <div id="orders"></div>
-          </div>
-
-          <!-- Shop -->
-          <div class="panel" id="panel-shop">
-            <div class="shop-wrap">
-              <form id="listForm" class="form">
-                <h3>ลงขายอาหารและขนมที่เหลือท้ายวัน</h3>
-                <p class="muted">
-                  หลังร้านของ <b id="myShopName">ร้านของฉัน</b>.
-                  ระบบสต็อกและคิวรับของเต็มรูปแบบอยู่ที่
-                  <a href="admin.html">หน้าหลังบ้าน</a>
-                </p>
-                <label
-                  >ชื่อร้าน<input
-                    name="shop"
-                    required
-                    maxlength="40"
-                    value="ร้านของฉัน"
-                /></label>
-                <div class="row">
-                  <label
-                    >ราคาปกติรวมในกล่อง (฿)<input
-                      name="orig"
-                      type="number"
-                      min="20"
-                      value="300"
-                      required
-                  /></label>
-                  <label
-                    >ราคาขายที่ร้านตั้ง (฿)<input
-                      name="price"
-                      type="number"
-                      min="1"
-                      placeholder="ต่ำกว่าราคาปกติ"
-                      required
-                  /></label>
-                  <label
-                    >จำนวนกล่อง<input
-                      name="qty"
-                      type="number"
-                      min="1"
-                      max="50"
-                      value="5"
-                      required
-                  /></label>
-                </div>
-                <div class="row">
-                  <label
-                    >รับตั้งแต่<input
-                      name="from"
-                      type="time"
-                      value="19:00"
-                      required
-                  /></label>
-                  <label
-                    >ถึง<input name="to" type="time" value="20:00" required
-                  /></label>
-                  <label
-                    >ประเภท<select name="cat">
-                      <option value="food">อาหาร</option>
-                      <option value="bakery">เบเกอรี่</option>
-                      <option value="cafe">คาเฟ่</option>
-                      <option value="dessert">ของหวาน</option>
-                    </select></label
-                  >
-                </div>
-                <p class="calc" id="shopCalc"></p>
-                <button class="btn btn-ink" type="submit">ลงขาย</button>
-              </form>
-
-              <div class="shop-side">
-                <dl class="kpis">
-                  <div>
-                    <dt>ขายได้</dt>
-                    <dd id="kSold">0</dd>
-                  </div>
-                  <div>
-                    <dt>รายได้ร้าน</dt>
-                    <dd id="kRev">฿0</dd>
-                  </div>
-                  <div>
-                    <dt>อาหารที่ไม่ถูกทิ้ง</dt>
-                    <dd id="kKg">0 กก.</dd>
-                  </div>
-                  <div>
-                    <dt>CO₂e ที่ลดได้</dt>
-                    <dd id="kCo2">0 กก.</dd>
-                  </div>
-                </dl>
-                <h3>รายการวันนี้</h3>
-                <div id="myListings" class="mini-list">
-                  <p class="muted">ยังไม่มีรายการ</p>
-                </div>
-                <h3>
-                  ของเหลือ 7 วันล่าสุด
-                  <span class="muted small">(ตัวอย่าง)</span>
-                </h3>
-                <div class="bars" id="wasteBars"></div>
-                <p class="muted small">
-                  วันจันทร์เหลือมากสุด ระบบจึงแนะนำให้อบครัวซองต์วันจันทร์น้อยลง
-                  20%
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="footer">
@@ -707,18 +597,8 @@
       </div>
     </footer>
 
-    <div class="modal" id="modal" hidden>
-      <div class="modal-box" role="dialog" aria-modal="true">
-        <button class="modal-x" id="modalClose" aria-label="ปิด">
-          <i data-lucide="x"></i>
-        </button>
-        <div id="modalBody"></div>
-      </div>
-    </div>
-
-    <div class="toast" id="toast" role="status"></div>
-
     <script src="js/seed.js"></script>
+    <script src="js/dashboard.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

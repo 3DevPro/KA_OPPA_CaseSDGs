@@ -1,4 +1,4 @@
-/* KepTok shop back office. Shares the marketplace state (keptok_v8) with index.html,
+/* KepTok shop back office. Keeps the marketplace state (keptok_v8) in localStorage,
    and keeps the shop's own stock in keptok_admin_v2. No backend.
    Leftovers go on sale as mixed boxes: a box listing has `pack` pieces per box and
    `alloc` = {productId: pieces taken from that product's stock} for all its boxes. */
